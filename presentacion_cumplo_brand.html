@@ -908,7 +908,7 @@
     border-left: 4px solid var(--cumplo-line);
     box-shadow: var(--shadow-sm);
     display: grid;
-    grid-template-columns: 1fr 100px 110px;
+    grid-template-columns: 1fr 90px 180px;
     gap: 16px; align-items: center;
     transition: all 0.3s var(--ease-out);
   }
@@ -931,12 +931,13 @@
   .cohort-row.low .conv { color: var(--cumplo-coral); }
   .cohort-row .lift-pill {
     text-align: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px; font-weight: 800;
-    padding: 8px 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px; font-weight: 700;
+    padding: 8px 10px;
     border-radius: 10px;
     background: var(--cumplo-bg);
     color: var(--cumplo-muted);
+    line-height: 1.2;
   }
   .cohort-row.top .lift-pill { background: var(--cumplo-green); color: white; }
   .cohort-row.high .lift-pill { background: var(--cumplo-yellow); color: var(--cumplo-graphite); }
@@ -1443,9 +1444,9 @@
         <div class="sub">17,7x ROAS sobre inversión</div>
       </div>
       <div class="kpi-block">
-        <div class="t">Lift vs baseline</div>
-        <div class="v yellow">26x</div>
-        <div class="sub">cohort engaged ≥30 min</div>
+        <div class="t">Conversión engaged vs promedio</div>
+        <div class="v yellow">26× más</div>
+        <div class="sub">asistentes engaged ≥30 min</div>
       </div>
     </div>
 
@@ -2000,40 +2001,40 @@
         <div class="cohort-row top slide-in-l">
           <div class="name">Latentes Campaña 1 recuperados <small>asistieron al webinar tras email re-engagement</small></div>
           <div class="conv">38,0%</div>
-          <div class="lift-pill">9,5x lift</div>
+          <div class="lift-pill">9,5× más conversión</div>
         </div>
         <div class="cohort-row top slide-in-l">
           <div class="name">Asistentes engaged ≥30 min <small>cohort estrella del análisis</small></div>
           <div class="conv">32,0%</div>
-          <div class="lift-pill">8,0x lift</div>
+          <div class="lift-pill">8× más conversión</div>
         </div>
         <div class="cohort-row high slide-in-l">
           <div class="name">Asistentes a replay D+1 a D+7 <small>vieron grabación post-webinar</small></div>
           <div class="conv">14,0%</div>
-          <div class="lift-pill">3,5x lift</div>
+          <div class="lift-pill">3,5× más conversión</div>
         </div>
         <div class="cohort-row slide-in-l">
           <div class="name">Asistentes vivo &lt;30 min <small>abandonaron antes del CTA</small></div>
           <div class="conv">11,0%</div>
-          <div class="lift-pill">2,8x lift</div>
+          <div class="lift-pill">2,8× más conversión</div>
         </div>
         <div class="cohort-row slide-in-l">
           <div class="name">Inscritos no asistieron <small>se anotaron pero no entraron al evento</small></div>
           <div class="conv">3,9%</div>
-          <div class="lift-pill">baseline</div>
+          <div class="lift-pill">Promedio base</div>
         </div>
         <div class="cohort-row low slide-in-l">
           <div class="name">Descargaron PDF pero no inscribieron <small>tocaron lead magnet sin commit</small></div>
           <div class="conv">1,2%</div>
-          <div class="lift-pill">0,3x</div>
+          <div class="lift-pill">70% menos conversión</div>
         </div>
       </div>
 
       <div class="cohort-insight slide-in-r">
         <h3>▲ Conclusión causal</h3>
-        <div class="big-stat">26x</div>
-        <div class="big-stat-label">Lift máximo entre cohort engaged ≥30 min y baseline (descargas PDF sin inscripción).</div>
-        <p>La magnitud del lift confirma <strong>causalidad y no solo correlación</strong>. Si fuera solo correlación (leads ya calificados), el lift sería menor a 3x. Que sea 26x indica que el webinar <strong>añade valor causal</strong> al journey de conversión.</p>
+        <div class="big-stat">26×</div>
+        <div class="big-stat-label">Los asistentes engaged convierten <strong>26 veces más</strong> que quienes solo descargaron el PDF sin inscribirse al webinar.</div>
+        <p>Esta diferencia es tan grande que <strong>no se explica solo por "leads buenos"</strong>. Si fuera ese el caso, la diferencia sería menor a 3×. Que llegue a 26× demuestra que <strong>el webinar agrega valor real</strong> al proceso de conversión, no es solo una coincidencia con leads ya calificados.</p>
         <div class="divider"></div>
         <div class="small-stats">
           <div class="small-stat">
@@ -2183,7 +2184,7 @@
           <div class="num">HALLAZGO 01 · CAUSALIDAD</div>
           <strong>El webinar es el evento bisagra</strong>
           <p>Asistentes engaged ≥30 min convierten al 32% vs 1,2% de la baseline (descargas PDF sin inscripción).</p>
-          <div class="data-line">Lift 26x · efecto causal demostrado</div>
+          <div class="data-line">26× más conversión vs promedio · efecto causal demostrado</div>
         </div>
         <div class="hallazgo-card slide-in-l">
           <div class="num">HALLAZGO 02 · ATRACCIÓN</div>
@@ -2234,7 +2235,7 @@
     <div class="cierre-stats">
       <div class="stat fade-up"><div class="v">3,4<span style="font-size: 0.55em;">x</span></div><div class="l">Primeras inversiones</div></div>
       <div class="stat fade-up"><div class="v">17,7<span style="font-size: 0.55em;">x</span></div><div class="l">ROAS capital movilizado</div></div>
-      <div class="stat fade-up"><div class="v">26<span style="font-size: 0.55em;">x</span></div><div class="l">Lift vs baseline</div></div>
+      <div class="stat fade-up"><div class="v">26<span style="font-size: 0.55em;">×</span></div><div class="l">Más conversión que el promedio</div></div>
     </div>
 
     <div class="cierre-tagline fade-up">Defendible con datos · replicable trimestralmente · optimizable iteración a iteración.</div>
