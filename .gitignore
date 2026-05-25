@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+.DS_Store
+Thumbs.db
+*.log
+
+# Pauta de DuocUC (material institucional)
+MKA1215_EP2_Instrucciones y Pauta_Estudiante.pdf

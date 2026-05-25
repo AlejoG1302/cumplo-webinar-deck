@@ -1,0 +1,15 @@
+{
+  "name": "ev2-inbound-cumplo-webinar",
+  "version": "1.0.0",
+  "description": "EV2 Inbound Marketing III - Webinar Cumplo como lead magnet + Informe Analítico",
+  "scripts": {
+    "informe": "node generate_informe.js",
+    "leadmagnet": "node generate_leadmagnet.js",
+    "xlsx": "node generate_simulacion.js",
+    "all": "npm run informe && npm run leadmagnet && npm run xlsx"
+  },
+  "dependencies": {
+    "docx": "^8.5.0",
+    "exceljs": "^4.4.0"
+  }
+}

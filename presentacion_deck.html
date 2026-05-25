@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024">
+<title>EV2 Inbound · Webinar Cumplo · Presentación</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --c-primary: #1F3864;
+    --c-secondary: #2E5090;
+    --c-accent: #1D9E75;
+    --c-warning: #F0A500;
+    --c-amber: #BA7517;
+    --c-danger: #A32D2D;
+    --c-bg: #FFFFFF;
+    --c-text: #2A2F45;
+    --c-muted: #6B7280;
+    --c-border: #E5E9F2;
+  }
+
+  /* === REVEAL OVERRIDES === */
+  .reveal { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-family: inherit;
+    color: var(--c-primary);
+    text-transform: none;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4em 0;
+  }
+  .reveal h1 { font-size: 2.4em; font-weight: 800; }
+  .reveal h2 { font-size: 1.7em; font-weight: 700; }
+  .reveal h3 { font-size: 1.2em; font-weight: 700; color: var(--c-secondary); }
+  .reveal p { font-size: 0.7em; line-height: 1.5; color: var(--c-text); }
+  .reveal .slides section { text-align: left; padding: 30px 40px; }
+  .reveal .slides section.centered { text-align: center; }
+
+  /* === LAYOUT HELPERS === */
+  .stripe-top {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--c-primary), var(--c-accent), var(--c-warning));
+  }
+  .slide-num {
+    position: absolute; bottom: 14px; right: 20px;
+    font-size: 11px; color: var(--c-muted); font-weight: 600;
+  }
+  .slide-tag {
+    display: inline-block;
+    background: #EEF6FF;
+    color: var(--c-secondary);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .pill.success { background: #E6F8F2; color: #0F6E56; }
+  .pill.warning { background: #FFF8E8; color: #996A00; }
+  .pill.danger { background: #FCEBEB; color: #A32D2D; }
+
+  /* === GRIDS === */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* === CARDS === */
+  .card {
+    background: #fff;
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 6px rgba(31,56,100,0.04);
+  }
+  .card.solid { background: linear-gradient(135deg, var(--c-primary), var(--c-secondary)); color: #fff; }
+  .card.solid h3, .card.solid h4 { color: #fff; }
+  .card.solid p { color: #fff; opacity: 0.9; }
+  .card.accent { border-left: 4px solid var(--c-accent); }
+  .card.amber { border-left: 4px solid var(--c-amber); }
+  .card.warning { border-left: 4px solid var(--c-warning); }
+
+  /* === KPI MINI === */
+  .kpi-mini { text-align: center; padding: 12px 8px; }
+  .kpi-mini .label {
+    font-size: 10px; color: var(--c-muted); text-transform: uppercase;
+    letter-spacing: 0.5px; font-weight: 600; margin-bottom: 6px;
+  }
+  .kpi-mini .value { font-size: 1.8em; font-weight: 800; color: var(--c-primary); line-height: 1; }
+  .kpi-mini .delta { font-size: 10px; color: var(--c-accent); margin-top: 4px; font-weight: 600; }
+
+  /* === TABLE === */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.55em; }
+  th { background: var(--c-primary); color: #fff; padding: 8px 10px; text-align: left;
+       font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--c-border); color: var(--c-text); }
+  tr:nth-child(even) td { background: #FAFBFD; }
+  td.center { text-align: center; }
+  td.bold { font-weight: 700; color: var(--c-primary); }
+
+  /* === FUNNEL === */
+  .funnel-mini { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .funnel-mini .step {
+    color: #fff; padding: 8px 14px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.6em;
+  }
+  .funnel-mini .step .name { font-weight: 600; }
+  .funnel-mini .step .num { background: rgba(255,255,255,0.25); padding: 2px 8px; border-radius: 8px; }
+
+  /* === PERSONA === */
+  .persona {
+    background: #fff;
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .persona .avatar {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--c-primary), var(--c-accent));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .persona h4 { font-size: 14px; margin: 0 0 4px 0; color: var(--c-primary); }
+  .persona .meta { font-size: 11px; color: var(--c-muted); margin-bottom: 8px; }
+  .persona ul { text-align: left; font-size: 11px; padding-left: 16px; margin: 0; }
+  .persona ul li { margin-bottom: 4px; }
+
+  /* === COVER === */
+  .cover {
+    background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-secondary) 60%, var(--c-accent) 120%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 40px;
+  }
+  .cover h1 { color: #fff; font-size: 2.6em; line-height: 1.15; }
+  .cover .subtitle { font-size: 1.1em; opacity: 0.9; margin: 12px 0 30px; }
+  .cover .meta { font-size: 12px; opacity: 0.8; letter-spacing: 1px; text-transform: uppercase; }
+  .cover .integrantes { margin-top: 40px; font-size: 14px; opacity: 0.95; }
+
+  /* === ATTRIBUTION FLOW === */
+  .attr-flow {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    flex-wrap: wrap; margin-top: 14px;
+  }
+  .attr-flow .touch {
+    background: #fff; padding: 6px 10px; border-radius: 6px;
+    border: 1px solid var(--c-border); font-size: 0.6em;
+    font-weight: 600; color: var(--c-primary);
+    display: flex; flex-direction: column; align-items: center; min-width: 80px;
+  }
+  .attr-flow .touch .credit {
+    font-size: 0.95em; color: var(--c-accent); margin-top: 2px;
+  }
+  .attr-flow .touch.major { border: 2px solid var(--c-accent); background: #F0FBF5; }
+  .attr-flow .arrow { color: var(--c-muted); font-size: 1.1em; }
+
+  /* === CHART WRAPPER === */
+  .chart-wrap { height: 260px; position: relative; }
+
+  /* === TIMELINE === */
+  .timeline { display: flex; flex-direction: column; gap: 4px; font-size: 0.6em; }
+  .timeline .row {
+    display: grid; grid-template-columns: 80px 200px 1fr;
+    gap: 12px; padding: 6px 8px;
+    border-radius: 6px;
+  }
+  .timeline .row:nth-child(odd) { background: #FAFBFD; }
+  .timeline .row .day { font-weight: 700; color: var(--c-primary); }
+
+  /* === FOOTNOTE === */
+  .footnote {
+    font-size: 11px; color: var(--c-muted); margin-top: 16px;
+    font-style: italic;
+  }
+
+  /* === BLOQUE GUION === */
+  .bloque-row {
+    display: grid; grid-template-columns: 50px 110px 1fr 100px;
+    gap: 10px; align-items: center;
+    font-size: 0.58em;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border-left: 3px solid var(--c-primary);
+    background: #FAFBFD;
+    margin-bottom: 6px;
+  }
+  .bloque-row .min { font-weight: 700; color: var(--c-secondary); font-size: 0.95em; }
+  .bloque-row .name { font-weight: 700; color: var(--c-primary); }
+  .bloque-row .desc { color: var(--c-text); font-size: 0.95em; line-height: 1.4; }
+  .bloque-row .retention { text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ════════ SLIDE 1 — PORTADA ════════ -->
+<section class="cover centered" data-background-color="#1F3864">
+  <div class="stripe-top" style="background: linear-gradient(90deg, #fff, #1D9E75, #F0A500);"></div>
+  <div class="meta">DuocUC · Inbound Marketing III · MKA1215</div>
+  <h1 style="margin-top:30px;">Webinar como Lead Magnet</h1>
+  <div class="subtitle">"Tu primera inversión en Cumplo: cómo elegir entre Tokens e Inversión Directa sin perderte"</div>
+  <div style="margin-top: 50px;">
+    <div style="font-size: 14px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase;">Caso</div>
+    <div style="font-size: 22px; font-weight: 700; margin-top: 6px;">Cumplo Inversionistas</div>
+  </div>
+  <div class="integrantes">
+    Alejandro Mira · [Integrante 2] · [Integrante 3] · [Integrante 4]
+  </div>
+  <div style="margin-top: 30px; font-size: 12px; opacity: 0.7;">
+    Docente: [Nombre] · Semana 10 · 2026
+  </div>
+  <div class="slide-num" style="color: rgba(255,255,255,0.5);">01 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 2 — AGENDA ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">Agenda</div>
+  <h2>Lo que veremos hoy</h2>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div>
+      <div class="card accent" style="margin-bottom: 12px;">
+        <h4 style="margin:0;">1 · Contexto y oportunidad</h4>
+        <p style="margin:6px 0 0 0;">Continuidad EV1, gap de 171 latentes y objetivo de campaña.</p>
+      </div>
+      <div class="card accent" style="margin-bottom: 12px;">
+        <h4 style="margin:0;">2 · Buyer personas</h4>
+        <p style="margin:6px 0 0 0;">Tres perfiles: Camila (primario), Matías y Roberto.</p>
+      </div>
+      <div class="card accent" style="margin-bottom: 12px;">
+        <h4 style="margin:0;">3 · Diseño del webinar y lead magnet</h4>
+        <p style="margin:6px 0 0 0;">Concepto, formato, identidad visual.</p>
+      </div>
+      <div class="card accent">
+        <h4 style="margin:0;">4 · Guion y narrativa</h4>
+        <p style="margin:6px 0 0 0;">6 bloques cronometrados de 60 min.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card amber" style="margin-bottom: 12px;">
+        <h4 style="margin:0;">5 · Plan de difusión</h4>
+        <p style="margin:6px 0 0 0;">14 días pre + 14 días post webinar.</p>
+      </div>
+      <div class="card amber" style="margin-bottom: 12px;">
+        <h4 style="margin:0;">6 · Modelo de atribución W-shaped</h4>
+        <p style="margin:6px 0 0 0;">30-30-30-10 en HubSpot.</p>
+      </div>
+      <div class="card amber" style="margin-bottom: 12px;">
+        <h4 style="margin:0;">7 · Dashboard analítico</h4>
+        <p style="margin:6px 0 0 0;">7 secciones de KPIs simulados.</p>
+      </div>
+      <div class="card amber">
+        <h4 style="margin:0;">8 · Hallazgos y conclusiones</h4>
+        <p style="margin:6px 0 0 0;">4 insights + 5 propuestas de mejora.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">02 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 3 — CONTEXTO ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">1 · Contexto</div>
+  <h2>De 241 registrados a 70 inversores: el gap silencioso</h2>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div>
+      <h3 style="font-size: 1em;">Resultado EV1 (piloto previo)</h3>
+      <table>
+        <tbody>
+          <tr><td>Impresiones</td><td class="bold center">187.135</td></tr>
+          <tr><td>Clics</td><td class="bold center">2.852 (CTR 1,52%)</td></tr>
+          <tr><td>Leads totales</td><td class="bold center">1.142</td></tr>
+          <tr><td>Registros en plataforma</td><td class="bold center">241 (21,1%)</td></tr>
+          <tr><td>Primera inversión efectiva</td><td class="bold center" style="color:#1D9E75;">70 (29,05%)</td></tr>
+          <tr><td>Capital movilizado</td><td class="bold center" style="color:#1D9E75;">$20,76M CLP</td></tr>
+          <tr><td>ROAS sobre capital</td><td class="bold center" style="color:#1D9E75;">7,7x</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="card warning">
+        <h3 style="margin-top:0; color: #A32D2D;">El gap mid-funnel</h3>
+        <p style="margin: 8px 0;"><strong>171 personas se registraron pero NO invirtieron.</strong></p>
+        <p style="margin: 8px 0;">Tienen intención (dieron datos) pero les falta el activador. Las causas inferidas:</p>
+        <ul style="font-size: 0.7em; margin-top: 6px; padding-left: 20px;">
+          <li>Dudas entre Tokens vs Inversión Directa</li>
+          <li>Percepción de riesgo sobre el capital</li>
+          <li>Ausencia de acompañamiento experto en el momento de la decisión</li>
+        </ul>
+      </div>
+      <div class="card solid" style="margin-top: 12px;">
+        <h4 style="margin-top:0;">Hipótesis estratégica EV2</h4>
+        <p>Un webinar bien diseñado, combinado con lead magnet pre-evento, es la herramienta inbound ideal para mover este segmento de "registrado latente" a "primer inversor".</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">03 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 4 — OBJETIVO ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">1 · Objetivo</div>
+  <h2>Objetivo de conversión SMART</h2>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div>
+      <div class="card solid">
+        <h3 style="margin-top:0;">Aumentar tasa registrado → primer inversor</h3>
+        <p style="font-size: 1.2em; margin: 12px 0;"><strong>de 29,05%</strong> (baseline EV1)<br><strong>a 45%+</strong> en 30 días post-webinar</p>
+      </div>
+      <div class="footnote" style="margin-top: 14px;">
+        Esto implica recuperar al menos 43 de los 171 latentes EV1 + activar los nuevos leads top-funnel atraídos por el webinar.
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size: 1em;">Objetivos secundarios</h3>
+      <table>
+        <thead><tr><th>#</th><th>Métrica</th><th class="center">Meta</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Inscripciones al webinar</td><td class="bold center">≥1.200</td></tr>
+          <tr><td>2</td><td>Tasa de asistencia en vivo</td><td class="bold center">≥35%</td></tr>
+          <tr><td>3</td><td>Retención webinar (≥30 min)</td><td class="bold center">≥45%</td></tr>
+          <tr><td>4</td><td>Capital movilizado atribuido ⭐</td><td class="bold center">≥$30M CLP</td></tr>
+          <tr><td>5</td><td>ROAS capital</td><td class="bold center">≥10x</td></tr>
+          <tr><td>6</td><td>Recuperación latentes EV1</td><td class="bold center">≥25% (43 personas)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="slide-num">04 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 5 — BUYER PERSONAS ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">2 · Personas</div>
+  <h2>A quién le hablamos</h2>
+  <div class="grid-3" style="margin-top: 20px;">
+    <div class="persona">
+      <div class="avatar">C</div>
+      <h4>Camila · 32</h4>
+      <div class="meta">Profesional ahorradora · PRIMARIO</div>
+      <ul>
+        <li><strong>Providencia · Ing. comercial</strong></li>
+        <li>Ingreso $1,8M CLP</li>
+        <li>$4M parado en cuenta de ahorro hace 2 años</li>
+        <li>Motivador: que su plata "trabaje"</li>
+        <li>Fricción: miedo a perder + no entender productos</li>
+        <li>Source: registrada EV1 sin invertir</li>
+      </ul>
+    </div>
+    <div class="persona">
+      <div class="avatar" style="background: linear-gradient(135deg, #BA7517, #F0A500);">M</div>
+      <h4>Matías · 38</h4>
+      <div class="meta">Emprendedor curioso · SECUNDARIO</div>
+      <ul>
+        <li><strong>Concepción · Dueño pyme tech</strong></li>
+        <li>Ingreso $3M CLP variable</li>
+        <li>Ya invierte en fondos mutuos y acciones</li>
+        <li>Motivador: diversificación + impacto pyme</li>
+        <li>Fricción: regulación, liquidez, default</li>
+        <li>Source: top-funnel nuevo</li>
+      </ul>
+    </div>
+    <div class="persona">
+      <div class="avatar" style="background: linear-gradient(135deg, #2A2F45, #6B7280);">R</div>
+      <h4>Roberto · 54</h4>
+      <div class="meta">Conservador escéptico · TERCIARIO</div>
+      <ul>
+        <li><strong>Las Condes · Profesional senior</strong></li>
+        <li>Ingreso $4,5M CLP</li>
+        <li>DAP + APV, no se atreve con fintech</li>
+        <li>Motivador: rentabilidad &gt; banco / post-jubilación</li>
+        <li>Fricción: aversión al riesgo, desconfianza tech</li>
+        <li>Source: registrado EV1, perfil Directa</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">05 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 6 — WEBINAR + LEAD MAGNET CONCEPTO ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">3 · Concepto</div>
+  <h2>Webinar + Lead Magnet PDF: la dupla mid-funnel</h2>
+  <div class="grid-2" style="margin-top: 16px;">
+    <div class="card accent">
+      <h3 style="margin-top:0;">Webinar (evento bisagra)</h3>
+      <p style="margin: 8px 0;"><strong>"Tu primera inversión en Cumplo: cómo elegir entre Tokens e Inversión Directa sin perderte"</strong></p>
+      <ul style="font-size: 0.7em; padding-left: 20px;">
+        <li>Formato: en vivo · Zoom Webinar (cap 1.000) + YouTube Live + LinkedIn Live</li>
+        <li>Duración: 45 min + 15 min Q&A abierto</li>
+        <li>Día/hora: miércoles 18:30 (post-laboral, benchmark Goldcast 2025)</li>
+        <li>Ponentes: Andrea Soto (Head of Investor Growth) + Felipe Lagos (inversor activo)</li>
+        <li>Hashtag: #PrimeraInversiónConCumplo</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3 style="margin-top:0;">Lead Magnet PDF (pre-webinar)</h3>
+      <p style="margin: 8px 0;"><strong>"Guía 2026: Cómo empezar a invertir desde $100.000 en Chile — Tokens vs Inversión Directa explicado simple"</strong></p>
+      <ul style="font-size: 0.7em; padding-left: 20px;">
+        <li>10 páginas con identidad visual Cumplo</li>
+        <li>Función: bajar barrera de entrada antes del compromiso sincrónico</li>
+        <li>Captura: nombre, email, teléfono + pre-segmentación de perfil</li>
+        <li>CTA final del PDF → registro al webinar gratis</li>
+        <li>Distribuido por Meta Ads, LinkedIn, base EV1</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top: 16px; text-align: center; font-size: 0.65em; color: var(--c-muted);">
+    <strong>Identidad visual:</strong> azul #1F3864 · verde acción #1D9E75 · amarillo highlight #F0A500 · tipografía Arial
+  </div>
+  <div class="slide-num">06 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 7 — GUION DEL WEBINAR ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">4 · Guion</div>
+  <h2>Guion: 6 bloques cronometrados</h2>
+  <div style="margin-top: 14px;">
+    <div class="bloque-row">
+      <div class="min">0–3</div>
+      <div class="name">Bienvenida + Hook</div>
+      <div class="desc">Pregunta directa al chat sobre plata parada. Dato anclaje: "4,2 meses promedio entre registro y primera inversión".</div>
+      <div class="retention"><span class="pill success">100%</span></div>
+    </div>
+    <div class="bloque-row">
+      <div class="min">3–10</div>
+      <div class="name">El problema</div>
+      <div class="desc">Inflación 4,5% vs DAP 0,3%. Las 3 fricciones más frecuentes (empezar, riesgo, liquidez).</div>
+      <div class="retention"><span class="pill success">~92%</span></div>
+    </div>
+    <div class="bloque-row">
+      <div class="min">10–22</div>
+      <div class="name">Solución: Tokens vs Directa</div>
+      <div class="desc">Analogía "menú ejecutivo vs carta". Detalles Index/Puma Token + Directa 12,5%-21%. Árbol de decisión.</div>
+      <div class="retention"><span class="pill success">~80%</span></div>
+    </div>
+    <div class="bloque-row" style="border-left-color: var(--c-amber);">
+      <div class="min">22–32</div>
+      <div class="name">Demo plataforma</div>
+      <div class="desc">Pantalla en vivo Cumplo. Flujo de compra Index Token + selección oportunidad Directa.</div>
+      <div class="retention"><span class="pill warning">Peak</span></div>
+    </div>
+    <div class="bloque-row">
+      <div class="min">32–40</div>
+      <div class="name">Casos + Objeciones</div>
+      <div class="desc">Caso conservador + caso activo. 3 objeciones top: impago / liquidez urgente / suficiencia ticket mínimo.</div>
+      <div class="retention"><span class="pill warning">~65%</span></div>
+    </div>
+    <div class="bloque-row" style="border-left-color: var(--c-amber);">
+      <div class="min">40–60</div>
+      <div class="name">CTA + Q&A</div>
+      <div class="desc">"En 48h se difumina el 80%". CTA: primera operación desde $100.000 esta semana. QR + URL en pantalla.</div>
+      <div class="retention"><span class="pill warning">~53%</span></div>
+    </div>
+  </div>
+  <div class="slide-num">07 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 8 — PLAN DE DIFUSIÓN ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">5 · Difusión</div>
+  <h2>Plan de difusión: 14 días pre · 14 días post</h2>
+  <div class="timeline" style="margin-top: 16px;">
+    <div class="row"><span class="day">D-14</span><span>Meta Ads + Email blast</span><span>Lookalike Camila/Matías + 412 base EP1</span></div>
+    <div class="row"><span class="day">D-10</span><span>LinkedIn orgánico + IG Stories</span><span>Top funnel profesional + retargeting</span></div>
+    <div class="row"><span class="day">D-7</span><span>Email recordatorio + Meta opt</span><span>Inscritos + top funnel</span></div>
+    <div class="row"><span class="day">D-5</span><span>WhatsApp ManyChat blast</span><span>697 leads EP1 conversacionales</span></div>
+    <div class="row"><span class="day">D-2</span><span>Email "temario detallado"</span><span>Inscritos confirmados</span></div>
+    <div class="row" style="background: #FFF8E8;"><span class="day">D-0 (1h)</span><span>Email + WhatsApp "empezamos"</span><span>Detonante de asistencia (OR 71% · CTR 41%)</span></div>
+    <div class="row"><span class="day">D+1</span><span>Email replay (A asistentes / B no-asist)</span><span>Inscritos totales 1.580</span></div>
+    <div class="row"><span class="day">D+3</span><span>Email "5 takeaways + PDF"</span><span>Audiencia engaged</span></div>
+    <div class="row" style="background: #E6F8F2;"><span class="day">D+7</span><span>Email CTA "¿listo para invertir?"</span><span>KPI ⭐ activación</span></div>
+    <div class="row"><span class="day">D+14</span><span>Meta retargeting + último email</span><span>Asistentes sin conversión · recuperación</span></div>
+  </div>
+  <div class="slide-num">08 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 9 — MODELO DE ATRIBUCIÓN ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">6 · Atribución</div>
+  <h2>Modelo W-shaped (30-30-30-10)</h2>
+  <div class="grid-2" style="margin-top: 14px;">
+    <div>
+      <p>Reconoce <strong>3 hitos críticos</strong> del journey, no 2:</p>
+      <ul style="font-size: 0.7em; line-height: 1.6;">
+        <li><strong>30%</strong> — Primer contacto (anuncio)</li>
+        <li><strong>30%</strong> — Creación de lead (inscripción webinar)</li>
+        <li><strong>30%</strong> — Creación de oportunidad (asistencia webinar)</li>
+        <li><strong>10%</strong> — Touches de nutrición restantes</li>
+      </ul>
+      <div class="card" style="margin-top: 14px; background: #FAFBFD;">
+        <h4 style="margin: 0 0 6px 0; font-size: 12px;">¿Por qué no last-click?</h4>
+        <p style="font-size: 11px; margin: 0;">Last-click le daría 0% al webinar y 100% al email D+7. Invisibilizaría el evento que más mueve la conversión.</p>
+      </div>
+      <div class="footnote">
+        Caso documentado Heeet (2026): webinars 34% del crédito de pipeline bajo W-shaped vs <5% bajo last-click. Implementado nativo en HubSpot Marketing Hub.
+      </div>
+    </div>
+    <div>
+      <div class="chart-wrap"><canvas id="attrChart"></canvas></div>
+      <div class="attr-flow" style="margin-top: 16px;">
+        <div class="touch major">Meta Ad<div class="credit">30%</div></div>
+        <span class="arrow">→</span>
+        <div class="touch">PDF<div class="credit">3%</div></div>
+        <span class="arrow">→</span>
+        <div class="touch major">Inscr. Webinar<div class="credit">30%</div></div>
+        <span class="arrow">→</span>
+        <div class="touch major">Asist. Webinar<div class="credit">30%</div></div>
+        <span class="arrow">→</span>
+        <div class="touch">Email D+7<div class="credit">7%</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">09 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 10 — KPIs TOP ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">7 · Dashboard</div>
+  <h2>Resultados simulados (30 días)</h2>
+  <div class="grid-4" style="margin-top: 14px;">
+    <div class="card kpi-mini accent">
+      <div class="label">Inscritos webinar</div>
+      <div class="value">1.580</div>
+      <div class="delta">vs meta 1.200</div>
+    </div>
+    <div class="card kpi-mini accent">
+      <div class="label">Asistentes vivo</div>
+      <div class="value">632</div>
+      <div class="delta">40% asistencia</div>
+    </div>
+    <div class="card kpi-mini accent">
+      <div class="label">Replay D+1 a D+7</div>
+      <div class="value">411</div>
+      <div class="delta">+26% audiencia</div>
+    </div>
+    <div class="card kpi-mini amber">
+      <div class="label">Engagement ≥30 min</div>
+      <div class="value">331</div>
+      <div class="delta">52,4% retención</div>
+    </div>
+    <div class="card kpi-mini" style="border-left:4px solid #BA7517;">
+      <div class="label">⭐ Primeras inversiones</div>
+      <div class="value">236</div>
+      <div class="delta">+237% vs EV1 (70)</div>
+    </div>
+    <div class="card kpi-mini" style="border-left:4px solid #BA7517;">
+      <div class="label">Capital movilizado</div>
+      <div class="value">$67M</div>
+      <div class="delta">CLP atribuido</div>
+    </div>
+    <div class="card kpi-mini" style="border-left:4px solid #1D9E75;">
+      <div class="label">ROAS capital</div>
+      <div class="value">17,7x</div>
+      <div class="delta">vs EV1: 7,7x</div>
+    </div>
+    <div class="card kpi-mini" style="border-left:4px solid #A32D2D;">
+      <div class="label">Recup. latentes EV1</div>
+      <div class="value">10,5%</div>
+      <div class="delta" style="color: #A32D2D;">No cumple meta 25%</div>
+    </div>
+  </div>
+  <div class="footnote" style="margin-top: 16px;">
+    Datos simulados con fines académicos. Coherentes con benchmarks Goldcast 2025 (asistencia 33-46%), ON24 2025 (servicios financieros) y baseline EV1.
+  </div>
+  <div class="slide-num">10 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 11 — EMBUDO + COHORTES ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">7 · Embudo + Cohortes</div>
+  <h2>El webinar funciona como evento bisagra</h2>
+  <div class="grid-2" style="margin-top: 14px;">
+    <div>
+      <h3 style="font-size: 0.95em;">Embudo conversacional</h3>
+      <div class="funnel-mini">
+        <div class="step" style="background: linear-gradient(90deg, #1F3864, #2E5090);">
+          <span class="name">Impresiones</span><span class="num">470.000</span>
+        </div>
+        <div class="step" style="background: linear-gradient(90deg, #2E5090, #4472C4); width: 95%;">
+          <span class="name">Clics (CTR 2,02%)</span><span class="num">9.490</span>
+        </div>
+        <div class="step" style="background: linear-gradient(90deg, #4472C4, #5A8AD8); width: 85%;">
+          <span class="name">Descargas Lead Magnet</span><span class="num">2.930</span>
+        </div>
+        <div class="step" style="background: linear-gradient(90deg, #F0A500, #FFB73D); width: 75%; color: #4A2D00;">
+          <span class="name">Inscripciones webinar</span><span class="num">1.580</span>
+        </div>
+        <div class="step" style="background: linear-gradient(90deg, #1D9E75, #2EBC8B); width: 55%;">
+          <span class="name">Asistentes en vivo</span><span class="num">632</span>
+        </div>
+        <div class="step" style="background: linear-gradient(90deg, #BA7517, #D8923C); width: 35%;">
+          <span class="name">CTA clic</span><span class="num">412</span>
+        </div>
+        <div class="step" style="background: linear-gradient(90deg, #993C1D, #C9522D); width: 22%;">
+          <span class="name">⭐ Primera inversión</span><span class="num">236</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size: 0.95em;">Cohortes: lift por exposición al webinar</h3>
+      <table>
+        <thead><tr><th>Cohorte</th><th class="center">Conv.</th><th class="center">Lift</th></tr></thead>
+        <tbody>
+          <tr><td>Asist. vivo engaged ≥30 min</td><td class="bold center" style="color:#1D9E75;">32,0%</td><td class="bold center"><span class="pill success">8,0x</span></td></tr>
+          <tr><td>Latentes EV1 recuperados</td><td class="bold center" style="color:#1D9E75;">38,0%</td><td class="bold center"><span class="pill success">9,5x</span></td></tr>
+          <tr><td>Asist. replay</td><td class="bold center">14,0%</td><td class="bold center"><span class="pill success">3,5x</span></td></tr>
+          <tr><td>Asist. vivo &lt;30 min</td><td class="bold center">11,0%</td><td class="bold center"><span class="pill success">2,8x</span></td></tr>
+          <tr><td>Inscritos no asistieron</td><td class="bold center">3,9%</td><td class="bold center"><span class="pill warning">baseline</span></td></tr>
+          <tr><td>Descargas PDF no inscritos</td><td class="bold center">1,2%</td><td class="bold center"><span class="pill danger">0,3x</span></td></tr>
+        </tbody>
+      </table>
+      <div class="footnote" style="margin-top: 12px;">
+        Lift máximo (engaged ≥30 min vs baseline) = <strong>26x</strong>. Confirma causalmente que el webinar mueve la aguja, no es solo correlación.
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">11 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 12 — EMAIL SEQUENCE PERFORMANCE ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">7 · Email sequence</div>
+  <h2>Secuencia de emails: el D-0 es el más potente</h2>
+  <div style="margin-top: 14px;">
+    <table>
+      <thead><tr><th>#</th><th>Email</th><th class="center">Audiencia</th><th class="center">OR</th><th class="center">CTR</th><th>Acción generada</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>"Te invito al webinar" (base EV1)</td><td class="center">412</td><td class="center">51%</td><td class="center">28%</td><td>65 inscritos</td></tr>
+        <tr><td>2</td><td>Welcome inscritos</td><td class="center">1.580</td><td class="center">64%</td><td class="center">—</td><td>refuerzo</td></tr>
+        <tr><td>3</td><td>D-2 "Temario detallado"</td><td class="center">1.580</td><td class="center">48%</td><td class="center">12%</td><td>refuerzo memoria</td></tr>
+        <tr style="background: #FFF8E8;"><td>4</td><td><strong>D-0 "1h antes"</strong></td><td class="center">1.580</td><td class="center bold" style="color:#996A00;">71%</td><td class="center bold" style="color:#996A00;">41%</td><td><strong>★ 632 asistencia</strong></td></tr>
+        <tr><td>5</td><td>D+1 Grabación asistentes</td><td class="center">632</td><td class="center">58%</td><td class="center">22%</td><td>81 re-visitas</td></tr>
+        <tr><td>6</td><td>D+1 Grabación no-asistentes</td><td class="center">948</td><td class="center">39%</td><td class="center">18%</td><td>330 replay</td></tr>
+        <tr><td>7</td><td>D+3 "5 takeaways"</td><td class="center">1.043</td><td class="center">44%</td><td class="center">19%</td><td>87 CTA inv.</td></tr>
+        <tr style="background: #E6F8F2;"><td>8</td><td><strong>D+7 "¿Listo para invertir?"</strong></td><td class="center">1.043</td><td class="center bold" style="color:#0F6E56;">32%</td><td class="center bold" style="color:#0F6E56;">14%</td><td><strong>★ 47 invirtieron</strong></td></tr>
+        <tr><td>9</td><td>D+14 "Última invitación"</td><td class="center">807</td><td class="center">26%</td><td class="center">9%</td><td>22 invirtieron</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-num">12 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 13 — HALLAZGOS + PROPUESTAS ════════ -->
+<section>
+  <div class="stripe-top"></div>
+  <div class="slide-tag">8 · Hallazgos</div>
+  <h2>4 hallazgos + 5 propuestas de mejora</h2>
+  <div class="grid-2" style="margin-top: 14px;">
+    <div>
+      <h3 style="font-size: 0.95em;">Hallazgos</h3>
+      <div class="card accent" style="margin-bottom: 8px;">
+        <strong style="font-size: 12px;">1. Webinar = evento bisagra</strong>
+        <p style="margin: 4px 0 0 0; font-size: 11px;">32% conv. engaged vs 1,2% baseline = 26x lift.</p>
+      </div>
+      <div class="card accent" style="margin-bottom: 8px;">
+        <strong style="font-size: 12px;">2. Camila lidera top-funnel</strong>
+        <p style="margin: 4px 0 0 0; font-size: 11px;">CTR 2,20% / CPL $926, mejor ratio costo-beneficio.</p>
+      </div>
+      <div class="card accent" style="margin-bottom: 8px;">
+        <strong style="font-size: 12px;">3. Email D-0 es el touchpoint más potente</strong>
+        <p style="margin: 4px 0 0 0; font-size: 11px;">71% OR · 41% CTR. El problema no es interés, es recordatorio.</p>
+      </div>
+      <div class="card warning">
+        <strong style="font-size: 12px;">4. Latentes EV1 bajo expectativa</strong>
+        <p style="margin: 4px 0 0 0; font-size: 11px;">10,5% vs meta 25%. Hipótesis: ángulo "primera inversión" no encaja con quienes ya superaron esa duda.</p>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size: 0.95em;">Propuestas de mejora</h3>
+      <table>
+        <thead><tr><th>#</th><th>Acción</th><th class="center">Impacto</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Segunda edición webinar específica latentes EV1 con ángulo "operaciones premium"</td><td class="center"><span class="pill success">+15pts</span></td></tr>
+          <tr><td>2</td><td>Optimizar bloque "riesgo y default" (min 40-44) con visualización interactiva</td><td class="center"><span class="pill success">-5pts drop</span></td></tr>
+          <tr><td>3</td><td>Reasignar 60% LinkedIn → Meta lookalikes Camila</td><td class="center"><span class="pill success">CPL -18%</span></td></tr>
+          <tr><td>4</td><td>Email D+5 adicional con caso Felipe Lagos</td><td class="center"><span class="pill success">+8 inv.</span></td></tr>
+          <tr><td>5</td><td>SMS recordatorio 15 min antes del webinar</td><td class="center"><span class="pill success">+6pts asist.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="slide-num">13 / 14</div>
+</section>
+
+<!-- ════════ SLIDE 14 — CIERRE ════════ -->
+<section class="cover centered" data-background-color="#1F3864">
+  <div class="stripe-top" style="background: linear-gradient(90deg, #fff, #1D9E75, #F0A500);"></div>
+  <div style="margin-top: 60px;">
+    <div class="meta">Conclusión</div>
+    <h1 style="margin-top: 20px; font-size: 2.4em;">El webinar es la herramienta mid-funnel<br>más eficiente del journey Cumplo</h1>
+    <div style="margin-top: 30px; font-size: 1.1em; opacity: 0.9; max-width: 800px; margin-left: auto; margin-right: auto;">
+      <strong>3,4x</strong> primeras inversiones · <strong>17,7x</strong> ROAS sobre capital · <strong>26x</strong> lift en conversión vs baseline.
+    </div>
+    <div style="margin-top: 50px; font-size: 1em; opacity: 0.85;">
+      Defendible con datos. Replicable trimestralmente. Optimizable iteración a iteración.
+    </div>
+    <div style="margin-top: 60px; font-size: 14px; opacity: 0.7;">¿Preguntas?</div>
+  </div>
+  <div class="slide-num" style="color: rgba(255,255,255,0.5);">14 / 14</div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: false,
+    transition: 'slide',
+    transitionSpeed: 'fast',
+    width: 1280,
+    height: 760,
+    margin: 0.04,
+    minScale: 0.4,
+    maxScale: 1.5
+  });
+
+  Reveal.on('ready', () => {
+    Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
+    Chart.defaults.color = '#2A2F45';
+
+    const attrCtx = document.getElementById('attrChart');
+    if (attrCtx) {
+      new Chart(attrCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Meta Ads (Awareness)', 'Inscripción Webinar', 'Asistencia Webinar', 'Email Sequence', 'Lead Magnet PDF', 'LinkedIn Ads', 'WhatsApp/Orgánico'],
+          datasets: [{
+            data: [26, 30, 30, 5, 3, 4, 2],
+            backgroundColor: ['#1F3864', '#1D9E75', '#1D9E75', '#BA7517', '#4472C4', '#5A8AD8', '#F0A500'],
+            borderWidth: 2, borderColor: '#fff'
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 10, padding: 8, font: { size: 10 } } },
+            tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed + '%' } }
+          },
+          cutout: '55%'
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

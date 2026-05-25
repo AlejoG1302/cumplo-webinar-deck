@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webinar Cumplo · EV2 Inbound · Brand Replica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cumplo-green: #00C389;
+    --cumplo-green-deep: #00A574;
+    --cumplo-green-dark: #054D38;
+    --cumplo-green-ultradark: #022A1F;
+    --cumplo-green-light: #E5FAF1;
+    --cumplo-mint: #B8F0D9;
+    --cumplo-yellow: #FFC700;
+    --cumplo-yellow-deep: #E0AC00;
+    --cumplo-coral: #FF7559;
+    --cumplo-graphite: #1A1A1A;
+    --cumplo-ink: #2B2D33;
+    --cumplo-text: #404249;
+    --cumplo-muted: #6B7280;
+    --cumplo-line: #D7DCE5;
+    --cumplo-line-soft: #E7E9EE;
+    --cumplo-bg: #F2F5F9;
+    --cumplo-bg-deep: #E5E9F0;
+    --cumplo-white: #FFFFFF;
+
+    --shadow-sm: 0 1px 2px rgba(5, 77, 56, 0.05), 0 1px 4px rgba(5, 77, 56, 0.04);
+    --shadow-md: 0 8px 22px rgba(5, 77, 56, 0.08), 0 2px 6px rgba(5, 77, 56, 0.05);
+    --shadow-lg: 0 24px 56px rgba(5, 77, 56, 0.12), 0 8px 20px rgba(5, 77, 56, 0.06);
+    --shadow-green: 0 16px 40px rgba(0, 195, 137, 0.24);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-xl: 32px;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--cumplo-bg);
+    color: var(--cumplo-ink);
+    overflow: hidden;
+    height: 100vh;
+    line-height: 1.5;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--cumplo-line); border-radius: 100px; }
+
+  .progress-bar {
+    position: fixed; top: 0; left: 0;
+    height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--cumplo-green), var(--cumplo-yellow));
+    z-index: 1000;
+    transition: width 0.5s var(--ease-out);
+    box-shadow: 0 0 16px rgba(0, 195, 137, 0.6);
+  }
+
+  .nav-controls {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    display: flex; gap: 10px; align-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--cumplo-line);
+    border-radius: 100px; padding: 8px 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-btn {
+    width: 36px; height: 36px; border: none; cursor: pointer;
+    background: var(--cumplo-graphite); color: white;
+    border-radius: 50%; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s var(--ease-out);
+  }
+  .nav-btn:hover { background: var(--cumplo-green); transform: scale(1.08); }
+  .nav-btn:active { transform: scale(0.95); }
+  .nav-indicator {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    color: var(--cumplo-ink); padding: 0 8px;
+    letter-spacing: 0.05em;
+  }
+  .nav-indicator .current { color: var(--cumplo-green); font-weight: 700; }
+
+  .deck { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    padding: 56px 80px;
+    overflow: hidden; opacity: 0; pointer-events: none;
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .slide.active { opacity: 1; pointer-events: auto; z-index: 2; }
+
+  .brand-mark {
+    position: absolute; top: 32px; left: 80px;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 16px;
+    color: var(--cumplo-graphite); letter-spacing: -0.02em;
+  }
+  .brand-mark .dot {
+    width: 10px; height: 10px;
+    background: var(--cumplo-green); border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(0, 195, 137, 0.18);
+  }
+  .brand-mark .empresa-b {
+    background: var(--cumplo-graphite); color: white;
+    border-radius: 4px; padding: 2px 6px;
+    font-size: 10px; font-weight: 800;
+    margin-left: 6px; letter-spacing: 0.05em;
+  }
+
+  .slide-tag {
+    position: absolute; top: 36px; right: 80px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--cumplo-muted);
+    letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+  }
+  .slide-tag .num { color: var(--cumplo-green); font-weight: 700; }
+
+  h1 { font-size: 4em; font-weight: 800; color: var(--cumplo-graphite); line-height: 1.05; letter-spacing: -0.035em; }
+  h2 { font-size: 2.6em; font-weight: 800; color: var(--cumplo-graphite); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 28px; }
+  h3 { font-size: 1.3em; font-weight: 700; color: var(--cumplo-graphite); line-height: 1.25; letter-spacing: -0.015em; }
+  p { font-size: 1em; color: var(--cumplo-text); line-height: 1.6; }
+
+  .label-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--cumplo-green-light);
+    color: var(--cumplo-green-deep);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .label-tag::before { content: ''; width: 6px; height: 6px; background: var(--cumplo-green); border-radius: 50%; }
+
+  /* === SLIDE 1: COVER === */
+  .slide-cover {
+    background: linear-gradient(135deg, var(--cumplo-green-ultradark) 0%, var(--cumplo-green-dark) 60%, var(--cumplo-green-deep) 100%);
+    color: white;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 100px;
+  }
+  .slide-cover::before {
+    content: ''; position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0, 195, 137, 0.4) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .slide-cover::after {
+    content: ''; position: absolute;
+    bottom: -300px; left: -100px;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(255, 199, 0, 0.10) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .cover-overline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.25em;
+    color: var(--cumplo-mint); opacity: 0.85;
+    margin-bottom: 24px; text-transform: uppercase;
+  }
+  .slide-cover h1 {
+    color: white; font-size: 5.4em; font-weight: 800;
+    letter-spacing: -0.045em; line-height: 1.02;
+    max-width: 1100px; margin-bottom: 28px;
+  }
+  .slide-cover h1 .accent { color: var(--cumplo-green); white-space: nowrap; padding-right: 0.15em; }
+  .slide-cover h1 .nbsp-fix { display: inline-block; padding-right: 0.18em; }
+  .slide-cover .subtitle {
+    font-size: 1.25em; font-weight: 400;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 820px; line-height: 1.5; margin-bottom: 50px;
+  }
+  .cover-stats {
+    display: flex; gap: 60px;
+    margin-top: 36px; padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    max-width: 1000px;
+  }
+  .cover-stat .v {
+    font-size: 2.2em; font-weight: 800;
+    color: var(--cumplo-green);
+    letter-spacing: -0.03em; line-height: 1;
+  }
+  .cover-stat .l {
+    font-size: 11px; color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-top: 8px; font-weight: 500;
+  }
+  .cover-meta {
+    position: absolute; bottom: 50px; right: 100px;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px; line-height: 1.7;
+  }
+  .cover-meta strong { color: white; font-weight: 600; }
+  .cover-brand-mark { color: white; }
+  .cover-brand-mark .empresa-b { background: var(--cumplo-green); color: var(--cumplo-green-ultradark); }
+
+  /* KPI Estrella card vertical */
+  .cover-kpi-card {
+    position: absolute; top: 140px; right: 80px;
+    background: linear-gradient(180deg, rgba(255, 199, 0, 0.12), rgba(0, 195, 137, 0.08));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 199, 0, 0.35);
+    border-radius: var(--radius-lg);
+    padding: 28px 30px;
+    width: 280px;
+    color: white;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .cover-kpi-card .star-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--cumplo-yellow), var(--cumplo-yellow-deep));
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cumplo-green-ultradark);
+    font-weight: 800; font-size: 26px;
+    margin: 0 auto 18px;
+    box-shadow: 0 12px 30px rgba(255, 199, 0, 0.4);
+  }
+  .cover-kpi-card .kpi-header {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cumplo-yellow);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .cover-kpi-card .kpi-block { padding: 16px 0; border-top: 1px solid rgba(255, 199, 0, 0.18); }
+  .cover-kpi-card .kpi-block:first-of-type { border-top: none; padding-top: 0; }
+  .cover-kpi-card .kpi-block .t {
+    font-size: 11px; opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .cover-kpi-card .kpi-block .v {
+    font-size: 28px; font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: white;
+  }
+  .cover-kpi-card .kpi-block .v.yellow { color: var(--cumplo-yellow); }
+  .cover-kpi-card .kpi-block .sub {
+    font-size: 11px; opacity: 0.65;
+    margin-top: 4px;
+  }
+
+  /* === SLIDE 2: AGENDA === */
+  .slide-agenda { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .agenda-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 18px; margin-top: 48px;
+  }
+  .agenda-item {
+    background: white;
+    border: 1px solid var(--cumplo-line);
+    border-radius: var(--radius-lg);
+    padding: 28px 26px;
+    min-height: 165px;
+    position: relative;
+    transition: all 0.4s var(--ease-out);
+    box-shadow: var(--shadow-sm);
+  }
+  .agenda-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-green);
+    border-color: var(--cumplo-green);
+  }
+  .agenda-item .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--cumplo-green);
+    font-weight: 700; letter-spacing: 0.1em;
+    margin-bottom: 16px; display: block;
+  }
+  .agenda-item h4 {
+    font-size: 1.15em; font-weight: 700;
+    color: var(--cumplo-graphite);
+    margin-bottom: 10px; letter-spacing: -0.01em;
+  }
+  .agenda-item p { font-size: 13.5px; color: var(--cumplo-muted); line-height: 1.55; }
+  .agenda-item .arrow {
+    position: absolute; bottom: 22px; right: 26px;
+    width: 32px; height: 32px;
+    background: var(--cumplo-green-light); color: var(--cumplo-green-deep);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: all 0.3s var(--ease-out);
+  }
+  .agenda-item:hover .arrow { background: var(--cumplo-green); color: white; transform: rotate(-45deg); }
+
+  /* === SLIDE 3: CONTEXTO === */
+  .slide-ctx { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .ctx-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 32px; margin-top: 32px; align-items: stretch;
+  }
+  .stat-table {
+    background: white; border-radius: var(--radius-lg);
+    border: 1px solid var(--cumplo-line); overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .stat-table h4 {
+    padding: 18px 24px;
+    background: linear-gradient(90deg, var(--cumplo-green-deep), var(--cumplo-green));
+    color: white;
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .stat-table .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 24px; border-bottom: 1px solid var(--cumplo-line-soft);
+    font-size: 15px;
+  }
+  .stat-table .row:last-child { border-bottom: none; }
+  .stat-table .row .label { color: var(--cumplo-text); }
+  .stat-table .row .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; color: var(--cumplo-graphite);
+    font-size: 16px;
+  }
+  .stat-table .row.highlight {
+    background: linear-gradient(90deg, var(--cumplo-green-light), rgba(229, 250, 241, 0.4));
+  }
+  .stat-table .row.highlight .value { color: var(--cumplo-green-deep); font-size: 20px; }
+
+  .gap-card {
+    background: linear-gradient(135deg, var(--cumplo-graphite), var(--cumplo-ink));
+    color: white; border-radius: var(--radius-lg);
+    padding: 32px; position: relative; overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .gap-card::before {
+    content: '171'; position: absolute;
+    top: -40px; right: -10px;
+    font-size: 230px; font-weight: 800;
+    color: rgba(255, 199, 0, 0.10);
+    letter-spacing: -0.05em; line-height: 1; pointer-events: none;
+  }
+  .gap-card h3 {
+    color: var(--cumplo-yellow);
+    font-size: 1em; margin-bottom: 16px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    position: relative; font-weight: 700;
+  }
+  .gap-card .big {
+    font-size: 3em; font-weight: 800;
+    color: white; letter-spacing: -0.04em;
+    line-height: 1; margin-bottom: 14px; position: relative;
+  }
+  .gap-card .desc { color: rgba(255, 255, 255, 0.78); font-size: 14px; margin-bottom: 22px; position: relative; line-height: 1.55; }
+  .gap-card ul { list-style: none; position: relative; }
+  .gap-card ul li {
+    padding: 8px 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    padding-left: 22px; position: relative;
+  }
+  .gap-card ul li::before {
+    content: ''; position: absolute; left: 0; top: 16px;
+    width: 12px; height: 2px; background: var(--cumplo-green);
+  }
+
+  .hypothesis-banner {
+    margin-top: 24px;
+    background: linear-gradient(135deg, var(--cumplo-green), var(--cumplo-green-deep));
+    color: white;
+    padding: 24px 28px;
+    border-radius: var(--radius-lg);
+    display: flex; align-items: center; gap: 20px;
+    box-shadow: var(--shadow-green);
+  }
+  .hypothesis-banner .icon {
+    width: 48px; height: 48px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; flex-shrink: 0;
+  }
+  .hypothesis-banner .text { font-size: 14.5px; line-height: 1.55; color: white; }
+  .hypothesis-banner strong { color: var(--cumplo-yellow); font-weight: 700; }
+
+  /* === SLIDE 4: OBJETIVO === */
+  .obj-layout {
+    display: grid; grid-template-columns: 1fr 1.25fr;
+    gap: 36px; margin-top: 32px;
+  }
+  .obj-hero {
+    background: linear-gradient(135deg, var(--cumplo-green) 0%, var(--cumplo-green-deep) 100%);
+    color: white; border-radius: var(--radius-lg);
+    padding: 40px; position: relative; overflow: hidden;
+    box-shadow: var(--shadow-green);
+  }
+  .obj-hero::after {
+    content: ''; position: absolute;
+    bottom: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+  }
+  .obj-hero h3 { color: white; font-size: 1.1em; margin-bottom: 20px; opacity: 0.92; position: relative; }
+  .obj-hero .from-to {
+    display: flex; align-items: center; gap: 14px;
+    margin: 20px 0; position: relative;
+  }
+  .obj-hero .badge {
+    background: rgba(255, 255, 255, 0.22);
+    padding: 8px 16px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+  }
+  .obj-hero .pct { font-size: 3.4em; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .obj-hero .arrow-right { font-size: 28px; opacity: 0.6; }
+  .obj-hero .pct.target { color: var(--cumplo-yellow); }
+  .obj-hero .note {
+    font-size: 13.5px; color: rgba(255, 255, 255, 0.85);
+    margin-top: 16px; line-height: 1.5; position: relative;
+  }
+
+  .obj-table {
+    background: white; border-radius: var(--radius-lg);
+    border: 1px solid var(--cumplo-line); overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .obj-table-header {
+    display: grid; grid-template-columns: 32px 1fr 110px 90px;
+    gap: 14px; padding: 14px 22px;
+    background: var(--cumplo-graphite); color: white;
+    font-size: 10.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .obj-table-header span:nth-child(3),
+  .obj-table-header span:nth-child(4) { text-align: center; }
+  .obj-table .row {
+    display: grid; grid-template-columns: 32px 1fr 110px 90px;
+    gap: 14px; padding: 14px 22px;
+    border-bottom: 1px solid var(--cumplo-line-soft);
+    align-items: center; transition: background 0.2s;
+  }
+  .obj-table .row:last-child { border-bottom: none; }
+  .obj-table .row:hover { background: var(--cumplo-bg); }
+  .obj-table .num {
+    background: var(--cumplo-green-light); color: var(--cumplo-green-deep);
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px;
+  }
+  .obj-table .metric { font-size: 14px; color: var(--cumplo-ink); }
+  .obj-table .qty, .obj-table .pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 13px;
+    text-align: center;
+  }
+  .obj-table .qty { color: var(--cumplo-green-deep); }
+  .obj-table .pct { color: var(--cumplo-graphite); }
+
+  /* === SLIDE 5: PERSONAS === */
+  .slide-personas { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .personas-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 22px; margin-top: 36px;
+  }
+  .persona-card {
+    background: white;
+    border: 1px solid var(--cumplo-line);
+    border-radius: var(--radius-lg);
+    padding: 24px 22px;
+    transition: all 0.4s var(--ease-spring);
+    position: relative; overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .persona-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-green); border-color: var(--cumplo-green); }
+  .persona-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 18px;
+  }
+  .persona-avatar {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--cumplo-green), var(--cumplo-green-deep));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 800;
+    box-shadow: var(--shadow-green);
+    flex-shrink: 0;
+  }
+  .persona-card.matias .persona-avatar { background: linear-gradient(135deg, var(--cumplo-yellow), #FF9900); box-shadow: 0 12px 30px rgba(255, 199, 0, 0.3); }
+  .persona-card.roberto .persona-avatar { background: linear-gradient(135deg, var(--cumplo-graphite), var(--cumplo-ink)); box-shadow: 0 12px 30px rgba(26, 26, 26, 0.25); }
+  .persona-card h3 { font-size: 1.3em; margin-bottom: 2px; }
+  .persona-card .priority {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cumplo-muted);
+  }
+  .persona-card.primary .priority { color: var(--cumplo-green-deep); }
+  .persona-card.matias .priority { color: var(--cumplo-yellow-deep); }
+
+  .persona-block {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cumplo-line-soft);
+  }
+  .persona-block-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cumplo-green-deep);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .persona-block-title::before {
+    content: ''; width: 4px; height: 4px;
+    background: var(--cumplo-green);
+    border-radius: 50%;
+  }
+  .persona-card.matias .persona-block-title { color: var(--cumplo-yellow-deep); }
+  .persona-card.matias .persona-block-title::before { background: var(--cumplo-yellow); }
+  .persona-card.roberto .persona-block-title { color: var(--cumplo-graphite); }
+  .persona-card.roberto .persona-block-title::before { background: var(--cumplo-graphite); }
+
+  .persona-block p {
+    font-size: 12px;
+    color: var(--cumplo-text);
+    line-height: 1.45;
+  }
+  .persona-tags {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    margin-top: 6px;
+  }
+  .persona-tags span {
+    font-size: 10px; font-weight: 600;
+    background: var(--cumplo-bg);
+    color: var(--cumplo-muted);
+    padding: 3px 8px; border-radius: 6px;
+    border: 1px solid var(--cumplo-line-soft);
+  }
+
+  /* === SLIDE 6: CONCEPTO === */
+  .slide-concepto { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .concepto-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; margin-top: 32px;
+  }
+  .concepto-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 32px; border-top: 5px solid var(--cumplo-green);
+    box-shadow: var(--shadow-md);
+    transition: all 0.4s var(--ease-out);
+    position: relative; overflow: hidden;
+  }
+  .concepto-card.lead-magnet { border-top-color: var(--cumplo-yellow); }
+  .concepto-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .concepto-card .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--cumplo-green);
+    background: var(--cumplo-green-light);
+    padding: 5px 12px; border-radius: 100px;
+    font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .concepto-card.lead-magnet .tag { color: #B8860B; background: rgba(255, 199, 0, 0.18); }
+  .concepto-card h3 { font-size: 1.45em; margin-bottom: 12px; line-height: 1.2; }
+  .concepto-card .quote {
+    font-size: 1em; color: var(--cumplo-text);
+    font-style: italic;
+    border-left: 3px solid var(--cumplo-green);
+    padding: 12px 16px; margin: 16px 0;
+    background: var(--cumplo-green-light);
+    border-radius: 0 8px 8px 0;
+  }
+  .concepto-card.lead-magnet .quote { border-left-color: var(--cumplo-yellow); background: rgba(255, 199, 0, 0.12); }
+  .concepto-card ul { list-style: none; font-size: 13px; color: var(--cumplo-text); }
+  .concepto-card ul li { padding: 5px 0; padding-left: 22px; position: relative; line-height: 1.5; }
+  .concepto-card ul li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--cumplo-green); font-weight: 700;
+  }
+  .concepto-card.lead-magnet ul li::before { color: var(--cumplo-yellow); content: '◆'; font-size: 10px; }
+
+  .leadmagnet-btn {
+    margin-top: 18px;
+    background: var(--cumplo-yellow);
+    color: var(--cumplo-graphite);
+    border: none; cursor: pointer;
+    padding: 12px 22px;
+    border-radius: 100px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.3s var(--ease-out);
+    box-shadow: 0 8px 20px rgba(255, 199, 0, 0.3);
+  }
+  .leadmagnet-btn:hover { background: var(--cumplo-yellow-deep); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(255, 199, 0, 0.45); }
+  .leadmagnet-btn .icon { font-size: 16px; }
+
+  .identidad-footer {
+    margin-top: 22px; text-align: center;
+    font-size: 13px; color: var(--cumplo-muted);
+    padding: 14px; background: white;
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--cumplo-line);
+  }
+  .identidad-footer .swatch {
+    display: inline-block; width: 14px; height: 14px;
+    border-radius: 4px; vertical-align: middle;
+    margin: 0 4px 0 10px; border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  /* === SLIDE 7: GUION === */
+  .slide-guion { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .guion-list { margin-top: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .guion-row {
+    display: grid;
+    grid-template-columns: 76px 1.1fr 1fr 110px;
+    gap: 16px; padding: 14px 20px;
+    background: white; border-radius: var(--radius-md);
+    border-left: 4px solid var(--cumplo-green);
+    align-items: center; transition: all 0.3s var(--ease-out);
+    box-shadow: var(--shadow-sm);
+  }
+  .guion-row:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+  .guion-row.demo { border-left-color: var(--cumplo-yellow); }
+  .guion-row.cta { border-left-color: var(--cumplo-coral); }
+  .guion-row .time {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; color: var(--cumplo-green-deep); font-size: 13px;
+  }
+  .guion-row.demo .time { color: #B8860B; }
+  .guion-row.cta .time { color: var(--cumplo-coral); }
+  .guion-row .body strong {
+    display: block; color: var(--cumplo-graphite);
+    font-weight: 700; margin-bottom: 3px; font-size: 14px;
+  }
+  .guion-row .body span {
+    color: var(--cumplo-text); font-size: 12px; line-height: 1.45;
+  }
+  .guion-row .trigger {
+    background: var(--cumplo-green-light);
+    border-left: 3px solid var(--cumplo-green);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 11.5px;
+    color: var(--cumplo-ink);
+    line-height: 1.4;
+  }
+  .guion-row.demo .trigger { background: rgba(255, 199, 0, 0.12); border-left-color: var(--cumplo-yellow); }
+  .guion-row.cta .trigger { background: rgba(255, 117, 89, 0.10); border-left-color: var(--cumplo-coral); }
+  .guion-row .trigger .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--cumplo-green-deep);
+    font-weight: 700; display: block; margin-bottom: 2px;
+  }
+  .guion-row.demo .trigger .label { color: #B8860B; }
+  .guion-row.cta .trigger .label { color: var(--cumplo-coral); }
+  .guion-row .meta { text-align: right; }
+  .pill {
+    display: inline-block;
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 10px; font-weight: 700;
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em;
+  }
+  .pill.success { background: var(--cumplo-green-light); color: var(--cumplo-green-deep); }
+  .pill.warning { background: rgba(255, 199, 0, 0.18); color: #8a6500; }
+  .pill.danger { background: rgba(255, 117, 89, 0.15); color: #c54a30; }
+
+  /* === SLIDE 8: ROADMAP DIFUSIÓN === */
+  .slide-difusion { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); padding: 56px 40px; }
+  .roadmap-container {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--cumplo-line);
+    padding: 24px 28px;
+    margin-top: 22px;
+    box-shadow: var(--shadow-md);
+    width: 100%;
+  }
+  .roadmap-phases {
+    display: grid; grid-template-columns: 1fr 1.45fr 0.5fr 1.45fr;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .phase-label {
+    background: var(--cumplo-graphite);
+    color: white;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .phase-label.prep { background: var(--cumplo-graphite); }
+  .phase-label.pre { background: linear-gradient(90deg, var(--cumplo-green-deep), var(--cumplo-green)); }
+  .phase-label.event { background: linear-gradient(135deg, var(--cumplo-yellow), var(--cumplo-yellow-deep)); color: var(--cumplo-graphite); }
+  .phase-label.post { background: linear-gradient(90deg, var(--cumplo-coral), #FF5530); }
+  .phase-label small { display: block; font-size: 9px; opacity: 0.75; margin-top: 2px; }
+  .phase-label.event small { color: rgba(26, 26, 26, 0.7); }
+
+  .roadmap-timeline {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr 0.5fr 1.45fr;
+    gap: 10px;
+  }
+  .roadmap-col {
+    background: var(--cumplo-bg);
+    border-radius: 10px;
+    padding: 14px;
+    min-height: 320px;
+    display: flex; flex-direction: column;
+    gap: 6px;
+  }
+  .roadmap-event {
+    background: white;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-left: 3px solid var(--cumplo-green);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s;
+  }
+  .roadmap-event:hover { transform: translateX(2px); }
+  .roadmap-event.peak { border-left-color: var(--cumplo-yellow); background: linear-gradient(90deg, rgba(255, 199, 0, 0.08), white); }
+  .roadmap-event.kpi { border-left-color: var(--cumplo-coral); background: linear-gradient(90deg, rgba(255, 117, 89, 0.08), white); }
+  .roadmap-event .day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    color: var(--cumplo-green-deep);
+    margin-bottom: 2px;
+  }
+  .roadmap-event.peak .day { color: var(--cumplo-yellow-deep); }
+  .roadmap-event.kpi .day { color: var(--cumplo-coral); }
+  .roadmap-event .action {
+    font-size: 11.5px; font-weight: 600;
+    color: var(--cumplo-graphite);
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .roadmap-event .audience {
+    font-size: 10px;
+    color: var(--cumplo-muted);
+    line-height: 1.3;
+  }
+  .roadmap-col.event-col {
+    background: linear-gradient(135deg, rgba(255, 199, 0, 0.15), rgba(255, 199, 0, 0.05));
+    border: 2px solid var(--cumplo-yellow);
+    align-items: center; justify-content: center;
+  }
+  .event-col .big-event {
+    text-align: center;
+    color: var(--cumplo-graphite);
+  }
+  .event-col .big-event .icon { font-size: 32px; margin-bottom: 8px; }
+  .event-col .big-event strong { display: block; font-size: 14px; line-height: 1.2; margin-bottom: 6px; }
+  .event-col .big-event span { font-size: 10px; color: var(--cumplo-text); opacity: 0.8; display: block; }
+
+  .roadmap-legend {
+    display: flex; gap: 20px; justify-content: center;
+    margin-top: 18px;
+    font-size: 11px; color: var(--cumplo-muted);
+  }
+  .roadmap-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .roadmap-legend .swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* === SLIDE 9: ATRIBUCIÓN FUNNEL === */
+  .slide-attr { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .attr-layout {
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 36px; margin-top: 26px; align-items: start;
+  }
+  .attr-explainer .credit-list { margin: 16px 0; }
+  .attr-explainer .credit-list .item {
+    display: grid; grid-template-columns: 70px 1fr;
+    gap: 16px; padding: 12px 0;
+    border-bottom: 1px solid var(--cumplo-line-soft);
+    align-items: center;
+  }
+  .attr-explainer .credit-list .item:last-child { border-bottom: none; }
+  .attr-explainer .credit-list .pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; font-weight: 700;
+    color: var(--cumplo-green); letter-spacing: -0.02em;
+  }
+  .attr-explainer .credit-list .item.minor .pct { color: var(--cumplo-muted); font-size: 17px; }
+  .attr-explainer .credit-list .label { font-size: 13px; color: var(--cumplo-ink); font-weight: 600; }
+  .attr-citation {
+    margin-top: 18px; background: var(--cumplo-graphite);
+    color: white;
+    padding: 14px 18px; border-radius: var(--radius-md);
+    border-left: 3px solid var(--cumplo-yellow);
+    font-size: 12.5px; line-height: 1.55;
+  }
+  .attr-citation strong { color: var(--cumplo-yellow); }
+
+  /* Funnel vertical de atribución */
+  .attr-funnel-wrap {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    border: 1px solid var(--cumplo-line);
+    box-shadow: var(--shadow-md);
+  }
+  .attr-funnel-wrap h3 { font-size: 14px; margin-bottom: 18px; color: var(--cumplo-graphite); }
+  .attr-funnel {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 4px;
+  }
+  .attr-funnel-step {
+    width: 100%;
+    padding: 14px 22px;
+    border-radius: 10px;
+    color: white;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+    transition: all 0.3s;
+  }
+  .attr-funnel-step .name { font-weight: 600; }
+  .attr-funnel-step .credit {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 3px 10px; border-radius: 6px;
+    font-weight: 700; font-size: 13px;
+  }
+  .attr-funnel-step.major {
+    box-shadow: 0 4px 14px rgba(0, 195, 137, 0.25);
+  }
+  .attr-funnel-arrow {
+    color: var(--cumplo-muted); font-size: 16px;
+    margin: -2px 0;
+  }
+
+  /* === SLIDE 10: KPIs === */
+  .slide-kpis { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 18px; margin-top: 32px;
+  }
+  .kpi-card {
+    background: white;
+    border: 1px solid var(--cumplo-line);
+    border-radius: var(--radius-lg); padding: 24px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s var(--ease-spring);
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-green); border-color: var(--cumplo-green); }
+  .kpi-card .label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--cumplo-muted); margin-bottom: 12px;
+  }
+  .kpi-card .value {
+    font-size: 2.4em; font-weight: 800;
+    color: var(--cumplo-graphite);
+    letter-spacing: -0.035em; line-height: 1;
+  }
+  .kpi-card .delta {
+    margin-top: 10px; font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 100px;
+    background: var(--cumplo-green-light); color: var(--cumplo-green-deep);
+  }
+  .kpi-card.star {
+    background: linear-gradient(135deg, var(--cumplo-green-light) 0%, white 60%);
+    border-color: var(--cumplo-green);
+  }
+  .kpi-card.star .value { color: var(--cumplo-green-deep); }
+  .kpi-card.star::before {
+    content: '★'; position: absolute;
+    top: 16px; right: 18px;
+    color: var(--cumplo-yellow); font-size: 20px;
+  }
+  .kpi-card.warn { border-color: rgba(255, 117, 89, 0.4); background: linear-gradient(135deg, rgba(255, 117, 89, 0.10) 0%, white 60%); }
+  .kpi-card.warn .value { color: var(--cumplo-coral); }
+  .kpi-card.warn .delta { background: rgba(255, 117, 89, 0.15); color: #c54a30; }
+
+  .footnote {
+    margin-top: 24px; font-size: 12px;
+    color: var(--cumplo-muted); line-height: 1.5;
+    font-style: italic; text-align: center;
+  }
+
+  /* === SLIDE 11: COHORTES (sin embudo, repensado) === */
+  .slide-cohortes { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .cohortes-layout {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 32px; margin-top: 28px; align-items: start;
+  }
+  .cohort-rows { display: flex; flex-direction: column; gap: 10px; }
+  .cohort-row {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    border-left: 4px solid var(--cumplo-line);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1fr 100px 110px;
+    gap: 16px; align-items: center;
+    transition: all 0.3s var(--ease-out);
+  }
+  .cohort-row:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+  .cohort-row.top { border-left-color: var(--cumplo-green); background: linear-gradient(90deg, var(--cumplo-green-light), white 80%); }
+  .cohort-row.high { border-left-color: var(--cumplo-yellow); }
+  .cohort-row.low { border-left-color: var(--cumplo-coral); background: linear-gradient(90deg, rgba(255, 117, 89, 0.08), white 80%); }
+  .cohort-row .name {
+    font-size: 14px; font-weight: 600; color: var(--cumplo-graphite);
+    line-height: 1.3;
+  }
+  .cohort-row .name small { display: block; font-size: 11px; color: var(--cumplo-muted); margin-top: 2px; font-weight: 500; }
+  .cohort-row .conv {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; font-weight: 800;
+    color: var(--cumplo-graphite);
+    text-align: center;
+  }
+  .cohort-row.top .conv { color: var(--cumplo-green-deep); }
+  .cohort-row.low .conv { color: var(--cumplo-coral); }
+  .cohort-row .lift-pill {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--cumplo-bg);
+    color: var(--cumplo-muted);
+  }
+  .cohort-row.top .lift-pill { background: var(--cumplo-green); color: white; }
+  .cohort-row.high .lift-pill { background: var(--cumplo-yellow); color: var(--cumplo-graphite); }
+  .cohort-row.low .lift-pill { background: var(--cumplo-coral); color: white; }
+
+  .cohort-insight {
+    background: linear-gradient(135deg, var(--cumplo-graphite), var(--cumplo-ink));
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+  }
+  .cohort-insight h3 { color: var(--cumplo-yellow); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+  .cohort-insight .big-stat {
+    font-size: 4em; font-weight: 800;
+    color: var(--cumplo-green); letter-spacing: -0.04em;
+    line-height: 1; margin-bottom: 8px;
+  }
+  .cohort-insight .big-stat-label {
+    color: white; font-size: 13px; opacity: 0.9;
+    margin-bottom: 20px;
+  }
+  .cohort-insight p { color: rgba(255, 255, 255, 0.85); font-size: 13px; line-height: 1.55; }
+  .cohort-insight p strong { color: var(--cumplo-yellow); }
+  .cohort-insight .divider {
+    height: 1px; background: rgba(255, 255, 255, 0.12);
+    margin: 18px 0;
+  }
+  .cohort-insight .small-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: 14px;
+  }
+  .cohort-insight .small-stat {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .cohort-insight .small-stat .v {
+    font-size: 22px; font-weight: 800;
+    color: var(--cumplo-green); line-height: 1;
+  }
+  .cohort-insight .small-stat .l {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 6px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  /* === SLIDE 12: EMAIL SEQUENCE VISUAL === */
+  .slide-email { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .email-help { font-size: 12px; color: var(--cumplo-muted); margin-top: 4px; }
+  .email-help strong { color: var(--cumplo-green-deep); font-weight: 700; }
+  .email-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; margin-top: 26px;
+  }
+  .email-card {
+    background: white;
+    border: 1px solid var(--cumplo-line);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .email-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--cumplo-green-light), transparent);
+    opacity: 0; transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .email-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--cumplo-green); }
+  .email-card:hover::before { opacity: 1; }
+  .email-card.peak { border-color: var(--cumplo-yellow); background: linear-gradient(135deg, rgba(255, 199, 0, 0.10), white); }
+  .email-card.kpi { border-color: var(--cumplo-coral); background: linear-gradient(135deg, rgba(255, 117, 89, 0.10), white); }
+  .email-card-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; position: relative;
+  }
+  .email-card .num {
+    background: var(--cumplo-graphite); color: white;
+    width: 26px; height: 26px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; font-size: 11px;
+  }
+  .email-card.peak .num { background: var(--cumplo-yellow); color: var(--cumplo-graphite); }
+  .email-card.kpi .num { background: var(--cumplo-coral); }
+  .email-card .day-tag {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--cumplo-green-light);
+    color: var(--cumplo-green-deep);
+    padding: 3px 8px; border-radius: 6px;
+    font-size: 10px; font-weight: 700;
+  }
+  .email-card.peak .day-tag { background: rgba(255, 199, 0, 0.2); color: #8a6500; }
+  .email-card.kpi .day-tag { background: rgba(255, 117, 89, 0.2); color: #c54a30; }
+  .email-card .email-subject {
+    font-size: 13.5px; font-weight: 700;
+    color: var(--cumplo-graphite);
+    margin-bottom: 8px; line-height: 1.3;
+    position: relative;
+  }
+  .email-card .metrics-row {
+    display: flex; gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--cumplo-line-soft);
+    position: relative;
+  }
+  .email-card .metric {
+    flex: 1;
+    text-align: center;
+  }
+  .email-card .metric .v {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px; font-weight: 800;
+    color: var(--cumplo-graphite);
+  }
+  .email-card.peak .metric .v { color: var(--cumplo-yellow-deep); }
+  .email-card.kpi .metric .v { color: var(--cumplo-coral); }
+  .email-card .metric .l {
+    font-size: 9px;
+    color: var(--cumplo-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .email-card .result {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--cumplo-text);
+    padding-top: 8px;
+    border-top: 1px dashed var(--cumplo-line);
+    position: relative;
+  }
+  .email-card .result strong { color: var(--cumplo-graphite); }
+  .email-card .click-hint {
+    font-size: 10px; color: var(--cumplo-green-deep);
+    margin-top: 8px;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 4px;
+    position: relative;
+  }
+
+  /* === SLIDE 13: HALLAZGOS === */
+  .slide-hallazgos { background: linear-gradient(180deg, var(--cumplo-bg) 0%, var(--cumplo-bg-deep) 100%); }
+  .hallazgos-layout {
+    display: grid; grid-template-columns: 1fr 1.15fr;
+    gap: 24px; margin-top: 28px;
+  }
+  .hallazgo-card {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 16px 20px; margin-bottom: 12px;
+    border-left: 4px solid var(--cumplo-green);
+    transition: all 0.3s var(--ease-out);
+    box-shadow: var(--shadow-sm);
+  }
+  .hallazgo-card:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+  .hallazgo-card.warn { border-left-color: var(--cumplo-coral); }
+  .hallazgo-card .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--cumplo-green-deep);
+    font-weight: 700; margin-bottom: 4px; letter-spacing: 0.08em;
+  }
+  .hallazgo-card.warn .num { color: var(--cumplo-coral); }
+  .hallazgo-card strong { font-size: 14.5px; color: var(--cumplo-graphite); display: block; margin-bottom: 6px; }
+  .hallazgo-card p { font-size: 12.5px; color: var(--cumplo-text); line-height: 1.5; }
+  .hallazgo-card .data-line {
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--cumplo-green-deep);
+    background: var(--cumplo-green-light);
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    font-weight: 700;
+  }
+  .hallazgo-card.warn .data-line { color: var(--cumplo-coral); background: rgba(255, 117, 89, 0.10); }
+
+  .propuestas-table {
+    background: white; border-radius: var(--radius-lg);
+    border: 1px solid var(--cumplo-line); overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .propuestas-table h4 {
+    padding: 14px 20px; background: var(--cumplo-green-deep);
+    color: white; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .propuestas-row {
+    display: grid; grid-template-columns: 26px 1fr 110px;
+    gap: 14px; padding: 14px 20px;
+    border-bottom: 1px solid var(--cumplo-line-soft);
+    align-items: center; transition: background 0.2s;
+  }
+  .propuestas-row:hover { background: var(--cumplo-bg); }
+  .propuestas-row:last-child { border-bottom: none; }
+  .propuestas-row .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 700; color: var(--cumplo-green-deep);
+  }
+  .propuestas-row .desc { font-size: 12.5px; color: var(--cumplo-ink); line-height: 1.45; }
+
+  /* === SLIDE 14: CIERRE === */
+  .slide-cierre {
+    background: linear-gradient(135deg, var(--cumplo-green-ultradark) 0%, var(--cumplo-green-dark) 100%);
+    color: white;
+    display: flex; flex-direction: column; justify-content: center;
+    text-align: center; padding: 80px 120px;
+  }
+  .slide-cierre::before {
+    content: ''; position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1200px; height: 1200px;
+    background: radial-gradient(circle, rgba(0, 195, 137, 0.18) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .slide-cierre .overline {
+    color: var(--cumplo-mint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; letter-spacing: 0.25em;
+    text-transform: uppercase; margin-bottom: 30px;
+    opacity: 0.85; position: relative;
+  }
+  .slide-cierre h1 {
+    color: white; font-size: 4.4em; line-height: 1.05;
+    max-width: 1100px; margin: 0 auto 40px;
+    font-weight: 800; letter-spacing: -0.04em; position: relative;
+  }
+  .slide-cierre h1 .glow { color: var(--cumplo-green); }
+  .cierre-stats {
+    display: flex; justify-content: center; gap: 80px;
+    margin: 50px 0; position: relative;
+  }
+  .cierre-stats .stat .v {
+    font-size: 4em; font-weight: 800;
+    color: var(--cumplo-yellow);
+    letter-spacing: -0.04em; line-height: 1;
+  }
+  .cierre-stats .stat .l {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13px; margin-top: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+  }
+  .cierre-tagline {
+    font-size: 1.15em;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 800px; margin: 0 auto;
+    line-height: 1.5; position: relative;
+  }
+  .cierre-q {
+    margin-top: 60px; font-size: 18px;
+    color: rgba(255, 255, 255, 0.6); position: relative;
+  }
+
+  /* === MODAL SYSTEM === */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(2, 42, 31, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 40px;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .modal-overlay.active { display: flex; opacity: 1; }
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    max-width: 720px; width: 100%;
+    max-height: 88vh;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+    transform: scale(0.96);
+    transition: transform 0.3s var(--ease-spring);
+    display: flex; flex-direction: column;
+  }
+  .modal-overlay.active .modal { transform: scale(1); }
+  .modal.modal-lg { max-width: 900px; }
+  .modal-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--cumplo-line);
+    display: flex; justify-content: space-between; align-items: flex-start;
+    background: linear-gradient(135deg, var(--cumplo-green), var(--cumplo-green-deep));
+    color: white;
+    gap: 16px;
+  }
+  .modal-header.yellow { background: linear-gradient(135deg, var(--cumplo-yellow), var(--cumplo-yellow-deep)); color: var(--cumplo-graphite); }
+  .modal-header h3 { color: inherit; font-size: 18px; line-height: 1.3; margin-bottom: 4px; }
+  .modal-header .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    opacity: 0.85;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.18);
+    color: inherit;
+    border: none;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.32); }
+  .modal-header.yellow .modal-close { background: rgba(26, 26, 26, 0.12); }
+  .modal-header.yellow .modal-close:hover { background: rgba(26, 26, 26, 0.24); }
+  .modal-body {
+    padding: 28px;
+    overflow-y: auto;
+    flex: 1;
+    line-height: 1.6;
+    color: var(--cumplo-text);
+  }
+  .modal-body h4 {
+    color: var(--cumplo-green-deep);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 18px 0 8px;
+    font-weight: 700;
+  }
+  .modal-body h4:first-child { margin-top: 0; }
+  .modal-body .subject-line {
+    background: var(--cumplo-green-light);
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--cumplo-green);
+  }
+  .modal-body .subject-line strong {
+    display: block;
+    color: var(--cumplo-graphite);
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .modal-body .subject-line .preview {
+    font-size: 12px;
+    color: var(--cumplo-muted);
+    font-style: italic;
+  }
+  .modal-body .email-body {
+    background: white;
+    border: 1px solid var(--cumplo-line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 13.5px;
+    color: var(--cumplo-text);
+    line-height: 1.65;
+  }
+  .modal-body .email-body p { margin-bottom: 10px; font-size: inherit; }
+  .modal-body .email-body strong { color: var(--cumplo-graphite); }
+  .modal-body .email-body .btn {
+    display: inline-block;
+    background: var(--cumplo-green);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  .modal-body .cta-line {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--cumplo-line-soft);
+    font-size: 12px;
+    color: var(--cumplo-muted);
+  }
+  .modal-body .cta-line strong { color: var(--cumplo-green-deep); }
+
+  /* === LEAD MAGNET MODAL === */
+  .leadmagnet-doc {
+    background: white;
+    color: var(--cumplo-text);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .leadmagnet-doc .lm-cover {
+    background: linear-gradient(135deg, var(--cumplo-green-ultradark), var(--cumplo-green-dark));
+    color: white;
+    padding: 40px 32px;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  .leadmagnet-doc .lm-cover .lm-brand { font-weight: 800; letter-spacing: 0.05em; margin-bottom: 16px; opacity: 0.85; font-size: 13px; }
+  .leadmagnet-doc .lm-cover .lm-tag { color: var(--cumplo-yellow); font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 12px; }
+  .leadmagnet-doc .lm-cover h2 { color: white; font-size: 24px; margin-bottom: 8px; }
+  .leadmagnet-doc .lm-cover .lm-sub { color: rgba(255,255,255,0.75); font-size: 13px; }
+  .leadmagnet-doc h3 {
+    color: var(--cumplo-green-deep);
+    font-size: 17px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--cumplo-green-light);
+  }
+  .leadmagnet-doc h4 {
+    color: var(--cumplo-graphite);
+    font-size: 14px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  .leadmagnet-doc p { margin-bottom: 10px; font-size: 13.5px; }
+  .leadmagnet-doc .lm-callout {
+    background: var(--cumplo-green-light);
+    border-left: 4px solid var(--cumplo-green);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  .leadmagnet-doc .lm-callout.warn { background: rgba(255, 199, 0, 0.12); border-left-color: var(--cumplo-yellow); }
+  .leadmagnet-doc .lm-callout.risk { background: rgba(255, 117, 89, 0.08); border-left-color: var(--cumplo-coral); }
+  .leadmagnet-doc .lm-callout strong { color: var(--cumplo-graphite); }
+  .leadmagnet-doc .lm-product {
+    background: white;
+    border: 1px solid var(--cumplo-line);
+    border-top: 4px solid var(--cumplo-green);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  .leadmagnet-doc .lm-product.amber { border-top-color: var(--cumplo-yellow); }
+  .leadmagnet-doc .lm-product.dark { border-top-color: var(--cumplo-graphite); }
+  .leadmagnet-doc .lm-product h4 { margin-top: 0; color: var(--cumplo-green-deep); }
+  .leadmagnet-doc .lm-product.amber h4 { color: var(--cumplo-yellow-deep); }
+  .leadmagnet-doc .lm-product.dark h4 { color: var(--cumplo-graphite); }
+  .leadmagnet-doc .lm-product ul { font-size: 12.5px; list-style: none; padding: 0; }
+  .leadmagnet-doc .lm-product li { padding: 4px 0; padding-left: 16px; position: relative; }
+  .leadmagnet-doc .lm-product li::before { content: '•'; position: absolute; left: 0; color: var(--cumplo-green); font-weight: 800; }
+  .leadmagnet-doc .lm-product.amber li::before { color: var(--cumplo-yellow); }
+  .leadmagnet-doc ul.lm-list { padding-left: 18px; font-size: 13px; }
+  .leadmagnet-doc ul.lm-list li { padding: 4px 0; }
+  .leadmagnet-doc .lm-cta {
+    background: linear-gradient(135deg, var(--cumplo-green-ultradark), var(--cumplo-green-dark));
+    color: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    text-align: center;
+    margin: 24px 0;
+  }
+  .leadmagnet-doc .lm-cta h4 { color: white; font-size: 16px; margin-bottom: 8px; }
+  .leadmagnet-doc .lm-cta .yellow { color: var(--cumplo-yellow); font-weight: 700; }
+  .leadmagnet-doc .lm-final {
+    text-align: center;
+    color: var(--cumplo-muted);
+    font-size: 11px;
+    font-style: italic;
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+  .fade-up { opacity: 0; transform: translateY(40px); }
+  .scale-in { opacity: 0; transform: scale(0.94); }
+  .slide-in-r { opacity: 0; transform: translateX(60px); }
+  .slide-in-l { opacity: 0; transform: translateX(-60px); }
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-cover active" data-slide="1">
+    <div class="brand-mark cover-brand-mark">
+      <div class="dot" style="background: white;"></div>
+      <span>cumplo</span>
+      <span class="empresa-b">B</span>
+    </div>
+    <div class="slide-tag" style="color: rgba(255,255,255,0.5);">EV2 INBOUND · <span class="num" style="color: var(--cumplo-yellow);">01/14</span></div>
+
+    <div class="cover-kpi-card scale-in">
+      <div class="star-icon">★</div>
+      <div class="kpi-header">KPI Estrella Post-Webinar</div>
+      <div class="kpi-block">
+        <div class="t">Primeras inversiones</div>
+        <div class="v yellow">236</div>
+        <div class="sub">vs 70 baseline Campaña 1 (+237%)</div>
+      </div>
+      <div class="kpi-block">
+        <div class="t">Capital movilizado</div>
+        <div class="v">$67,2M <span style="color: var(--cumplo-yellow); font-size: 18px;">CLP</span></div>
+        <div class="sub">17,7x ROAS sobre inversión</div>
+      </div>
+      <div class="kpi-block">
+        <div class="t">Lift vs baseline</div>
+        <div class="v yellow">26x</div>
+        <div class="sub">cohort engaged ≥30 min</div>
+      </div>
+    </div>
+
+    <div class="cover-overline fade-up">DuocUC · MKA1215 · Evaluación Parcial N°2</div>
+    <h1 class="fade-up">
+      Webinar como <span class="accent">lead magnet</span><br>
+      <span class="nbsp-fix">para</span> activar inversores<br>latentes
+    </h1>
+    <div class="subtitle fade-up">
+      "Tu primera inversión en Cumplo: cómo elegir entre Tokens e Inversión Directa sin perderte"
+    </div>
+
+    <div class="cover-stats">
+      <div class="cover-stat fade-up">
+        <div class="v" data-counter="1580">0</div>
+        <div class="l">Inscripciones webinar</div>
+      </div>
+      <div class="cover-stat fade-up">
+        <div class="v" data-counter="236">0</div>
+        <div class="l">Primeras inversiones</div>
+      </div>
+      <div class="cover-stat fade-up">
+        <div class="v">17,7<span style="font-size: 0.5em;">x</span></div>
+        <div class="l">ROAS capital</div>
+      </div>
+      <div class="cover-stat fade-up">
+        <div class="v">$67,2<span style="font-size: 0.5em;">M</span></div>
+        <div class="l">Capital movilizado CLP</div>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <strong>Alejandro García</strong> · <strong>Andrea Flores</strong> · <strong>Jelanny Vera</strong><br>
+      Docente: <strong>Bastian Fuenzalida</strong> · Semana 10 · 2026
+    </div>
+  </section>
+
+  <!-- SLIDE 2: AGENDA -->
+  <section class="slide slide-agenda" data-slide="2">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">AGENDA · <span class="num">02/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 60px;">8 secciones</div>
+    <h2 class="fade-up" style="margin-top: 16px;">Lo que vamos a cubrir</h2>
+
+    <div class="agenda-grid">
+      <div class="agenda-item fade-up"><span class="num">01</span><h4>Contexto + Gap</h4><p>Continuidad Campaña 1, 171 latentes y objetivo de campaña</p><div class="arrow">↗</div></div>
+      <div class="agenda-item fade-up"><span class="num">02</span><h4>Buyer Personas</h4><p>Camila, Matías y Roberto: 3 perfiles diferenciados</p><div class="arrow">↗</div></div>
+      <div class="agenda-item fade-up"><span class="num">03</span><h4>Diseño Webinar</h4><p>Concepto, formato, lead magnet, identidad visual</p><div class="arrow">↗</div></div>
+      <div class="agenda-item fade-up"><span class="num">04</span><h4>Guion narrativa</h4><p>6 bloques cronometrados de 60 minutos</p><div class="arrow">↗</div></div>
+      <div class="agenda-item fade-up"><span class="num">05</span><h4>Roadmap Difusión</h4><p>44 días end-to-end: preparación, evento y post</p><div class="arrow">↗</div></div>
+      <div class="agenda-item fade-up"><span class="num">06</span><h4>Atribución W-shaped</h4><p>Modelo 30-30-30-10 implementado en HubSpot</p><div class="arrow">↗</div></div>
+      <div class="agenda-item fade-up"><span class="num">07</span><h4>Dashboard KPIs</h4><p>Métricas, cohortes y secuencia de emails</p><div class="arrow">↗</div></div>
+      <div class="agenda-item fade-up"><span class="num">08</span><h4>Hallazgos + Mejoras</h4><p>4 insights data-driven + 5 propuestas accionables</p><div class="arrow">↗</div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CONTEXTO -->
+  <section class="slide slide-ctx" data-slide="3">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">CONTEXTO · <span class="num">03/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 56px;">El gap silencioso</div>
+    <h2 class="fade-up" style="margin-top: 14px;">De 241 registrados a 70 inversores</h2>
+
+    <div class="ctx-grid">
+      <div class="stat-table slide-in-l">
+        <h4>Resultado piloto Campaña 1 · 30 días</h4>
+        <div class="row"><span class="label">Impresiones</span><span class="value">187.135</span></div>
+        <div class="row"><span class="label">Clics (CTR 1,52%)</span><span class="value">2.852</span></div>
+        <div class="row"><span class="label">Leads conversacionales</span><span class="value">1.142</span></div>
+        <div class="row"><span class="label">Registros plataforma</span><span class="value">241</span></div>
+        <div class="row highlight"><span class="label">Primera inversión efectiva</span><span class="value">70 (29%)</span></div>
+        <div class="row highlight"><span class="label">Capital movilizado</span><span class="value">$20,76M CLP</span></div>
+        <div class="row highlight"><span class="label">ROAS sobre capital</span><span class="value">7,7x</span></div>
+      </div>
+
+      <div class="gap-card slide-in-r">
+        <h3>⚠ Gap mid-funnel</h3>
+        <div class="big">171 latentes</div>
+        <div class="desc">Personas registradas en la plataforma que NO completaron su primera inversión. Tienen intención pero les falta el activador.</div>
+        <ul>
+          <li>Dudas entre Tokens vs Inversión Directa</li>
+          <li>Percepción de riesgo sobre el capital</li>
+          <li>Ausencia de acompañamiento en el momento de la decisión</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hypothesis-banner fade-up">
+      <div class="icon">H</div>
+      <div class="text">
+        <strong>Hipótesis estratégica EV2:</strong> Un webinar bien diseñado, combinado con un lead magnet pre-evento, es la herramienta inbound ideal para mover este segmento de "registrado latente" a "primer inversor".
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: OBJETIVO -->
+  <section class="slide" data-slide="4">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">OBJETIVO · <span class="num">04/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 56px;">SMART · 30 días</div>
+    <h2 class="fade-up" style="margin-top: 14px;">Aumentar conversión<br>registrado → primer inversor</h2>
+
+    <div class="obj-layout">
+      <div class="obj-hero slide-in-l">
+        <h3>Métrica primaria</h3>
+        <div class="from-to">
+          <div class="pct">29%</div>
+          <div class="arrow-right">→</div>
+          <div class="pct target">45%</div>
+        </div>
+        <div class="badge" style="display: inline-block;">+16 puntos porcentuales</div>
+        <div class="note">Recuperar al menos 43 de los 171 latentes Campaña 1 + activar nuevos leads top-funnel atraídos por el webinar.</div>
+      </div>
+
+      <div class="obj-table slide-in-r">
+        <div class="obj-table-header"><span>#</span><span>Métricas del evento</span><span>Cantidad</span><span>%</span></div>
+        <div class="row"><div class="num">1</div><div class="metric">Inscripciones al webinar</div><div class="qty">≥1.200</div><div class="pct">100%</div></div>
+        <div class="row"><div class="num">2</div><div class="metric">Asistencia en vivo</div><div class="qty">≥420 pers.</div><div class="pct">≥35%</div></div>
+        <div class="row"><div class="num">3</div><div class="metric">Retención ≥30 min en webinar</div><div class="qty">≥189 pers.</div><div class="pct">≥45%</div></div>
+        <div class="row"><div class="num">4</div><div class="metric">Primeras inversiones ⭐</div><div class="qty">≥150 inv.</div><div class="pct">≥18%</div></div>
+        <div class="row"><div class="num">5</div><div class="metric">Capital movilizado atribuido ⭐</div><div class="qty">≥$30M CLP</div><div class="pct">10x ROAS</div></div>
+        <div class="row"><div class="num">6</div><div class="metric">Recuperación latentes Campaña 1</div><div class="qty">≥43 / 171</div><div class="pct">≥25%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PERSONAS (extendidas) -->
+  <section class="slide slide-personas" data-slide="5">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">PERSONAS · <span class="num">05/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 50px;">3 perfiles diferenciados</div>
+    <h2 class="fade-up" style="margin-top: 12px;">A quién le hablamos</h2>
+
+    <div class="personas-grid">
+      <!-- CAMILA -->
+      <div class="persona-card primary fade-up">
+        <div class="persona-header">
+          <div class="persona-avatar">C</div>
+          <div>
+            <h3>Camila · 32</h3>
+            <div class="priority">▸ PRIMARIO</div>
+          </div>
+        </div>
+        <div class="persona-tags">
+          <span>Providencia</span><span>Ing. Comercial</span><span>$1,8M/mes</span><span>Latente Campaña 1</span>
+        </div>
+
+        <div class="persona-block">
+          <div class="persona-block-title">Perfil de inversión</div>
+          <p>Sin experiencia previa. $4M parado en cuenta ahorro hace 2 años (0,3% anual). Considera invertir entre $200K–$500K para probar.</p>
+        </div>
+        <div class="persona-block">
+          <div class="persona-block-title">Dolores principales</div>
+          <p>Miedo a perder capital · No entiende la diferencia Token vs Directa · Siente que "ya está atrasada" en finanzas.</p>
+        </div>
+        <div class="persona-block">
+          <div class="persona-block-title">Comportamiento digital</div>
+          <p>Sigue cuentas de finanzas en Instagram · Escucha podcasts en el auto · Toma decisiones tras 3-5 contenidos.</p>
+        </div>
+      </div>
+
+      <!-- MATÍAS -->
+      <div class="persona-card matias fade-up">
+        <div class="persona-header">
+          <div class="persona-avatar">M</div>
+          <div>
+            <h3>Matías · 38</h3>
+            <div class="priority">◆ SECUNDARIO</div>
+          </div>
+        </div>
+        <div class="persona-tags">
+          <span>Concepción</span><span>Pyme tech</span><span>$3M variable</span><span>Top funnel</span>
+        </div>
+
+        <div class="persona-block">
+          <div class="persona-block-title">Perfil de inversión</div>
+          <p>Inversor activo: fondos mutuos + acciones por broker. Maneja $8M en portafolio diversificado. Buscando alternativas no-bursátiles.</p>
+        </div>
+        <div class="persona-block">
+          <div class="persona-block-title">Dolores principales</div>
+          <p>Necesita entender regulación SVS/Ley Fintec · Liquidez incierta lo frena · Quiere ver default histórico granular.</p>
+        </div>
+        <div class="persona-block">
+          <div class="persona-block-title">Comportamiento digital</div>
+          <p>LinkedIn diario · YouTube finanzas (Rankia, Fintualist) · Compara mínimo 2 plataformas antes de mover capital.</p>
+        </div>
+      </div>
+
+      <!-- ROBERTO -->
+      <div class="persona-card roberto fade-up">
+        <div class="persona-header">
+          <div class="persona-avatar">R</div>
+          <div>
+            <h3>Roberto · 54</h3>
+            <div class="priority">▾ TERCIARIO</div>
+          </div>
+        </div>
+        <div class="persona-tags">
+          <span>Las Condes</span><span>Prof. senior</span><span>$4,5M/mes</span><span>Latente Campaña 1</span>
+        </div>
+
+        <div class="persona-block">
+          <div class="persona-block-title">Perfil de inversión</div>
+          <p>Conservador. DAP rotativos + APV Voluntario. Capital disponible $20M+ pero asignaría máx 5–8% a "experimentos".</p>
+        </div>
+        <div class="persona-block">
+          <div class="persona-block-title">Dolores principales</div>
+          <p>Aversión al riesgo alta · Desconfía fintech "nueva" · Necesita autoridad/experto en vivo · Edad: menos tiempo para recuperar pérdidas.</p>
+        </div>
+        <div class="persona-block">
+          <div class="persona-block-title">Comportamiento digital</div>
+          <p>Diario Financiero matutino · LinkedIn semanal · Necesita Q&A en vivo antes de actuar · Valora contacto humano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CONCEPTO -->
+  <section class="slide slide-concepto" data-slide="6">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">CONCEPTO · <span class="num">06/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 56px;">La dupla mid-funnel</div>
+    <h2 class="fade-up" style="margin-top: 14px;">Webinar + Lead Magnet PDF</h2>
+
+    <div class="concepto-grid">
+      <div class="concepto-card slide-in-l">
+        <span class="tag">▸ Evento bisagra</span>
+        <h3>Webinar en vivo</h3>
+        <div class="quote">"Tu primera inversión en Cumplo: cómo elegir entre Tokens e Inversión Directa sin perderte"</div>
+        <ul>
+          <li>Zoom Webinar (máx. 1.000 cupos) + YouTube Live + LinkedIn Live</li>
+          <li>45 min de contenido + 15 min Q&A abierto</li>
+          <li>Miércoles 18:30 hrs (benchmark Goldcast 2025)</li>
+          <li>Andrea Soto (Head Investor Growth) + Felipe Lagos (inversor activo)</li>
+          <li>Hashtag: #PrimeraInversiónConCumplo</li>
+        </ul>
+      </div>
+
+      <div class="concepto-card lead-magnet slide-in-r">
+        <span class="tag">◆ Pre-webinar</span>
+        <h3>Lead Magnet PDF</h3>
+        <div class="quote">"Guía 2026: Cómo empezar a invertir desde $100.000 en Chile — Tokens vs Inversión Directa explicado simple"</div>
+        <ul>
+          <li>10 páginas con identidad visual Cumplo</li>
+          <li>Baja barrera de entrada antes del compromiso sincrónico</li>
+          <li>Captura: nombre, email, teléfono + pre-segmentación de perfil</li>
+          <li>CTA final del PDF → registro al webinar gratis</li>
+        </ul>
+        <button class="leadmagnet-btn" onclick="openLeadMagnet()">
+          <span class="icon">📄</span> Ver Lead Magnet completo
+        </button>
+      </div>
+    </div>
+
+    <div class="identidad-footer fade-up">
+      <strong style="color: var(--cumplo-graphite);">Identidad visual replicada de cumplo.com</strong>
+      &nbsp;·&nbsp; Verde brand
+      <span class="swatch" style="background: var(--cumplo-green);"></span>
+      Verde profundo
+      <span class="swatch" style="background: var(--cumplo-green-dark);"></span>
+      Amarillo acento
+      <span class="swatch" style="background: var(--cumplo-yellow);"></span>
+      Grafito
+      <span class="swatch" style="background: var(--cumplo-graphite);"></span>
+      &nbsp;·&nbsp; Tipografía Manrope &nbsp;·&nbsp; Whitespace generoso · datos en bold
+    </div>
+  </section>
+
+  <!-- SLIDE 7: GUION con comunicación asociada -->
+  <section class="slide slide-guion" data-slide="7">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">GUION · <span class="num">07/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 50px;">6 bloques · 60 minutos · Trigger asociado</div>
+    <h2 class="fade-up" style="margin-top: 12px;">Estructura narrativa</h2>
+
+    <div class="guion-list">
+      <div class="guion-row fade-up">
+        <div class="time">0–3 min</div>
+        <div class="body"><strong>Bienvenida + Hook</strong><span>Pregunta directa al chat sobre plata parada. Dato anclaje: "4,2 meses promedio entre registro y primera inversión".</span></div>
+        <div class="trigger"><span class="label">Trigger asociado</span>Auto-saludo personalizado por nombre del registrante via Zoom + tracking de entrada en HubSpot.</div>
+        <div class="meta"><span class="pill success">100%</span></div>
+      </div>
+      <div class="guion-row fade-up">
+        <div class="time">3–10 min</div>
+        <div class="body"><strong>El problema</strong><span>Inflación 4,5% vs DAP 0,3%. Las 3 fricciones más frecuentes (empezar, riesgo, liquidez).</span></div>
+        <div class="trigger"><span class="label">Trigger asociado</span>Encuesta en vivo en chat: respuestas se guardan como propiedad custom en HubSpot.</div>
+        <div class="meta"><span class="pill success">~92%</span></div>
+      </div>
+      <div class="guion-row fade-up">
+        <div class="time">10–22 min</div>
+        <div class="body"><strong>Solución: Tokens vs Directa</strong><span>Analogía "menú ejecutivo vs carta". Detalles Index/Puma Token + Directa 12,5%-21%. Árbol de decisión.</span></div>
+        <div class="trigger"><span class="label">Trigger asociado</span>Encuesta T/D/Exploración → asigna lista dinámica HubSpot que define la secuencia post.</div>
+        <div class="meta"><span class="pill success">~80%</span></div>
+      </div>
+      <div class="guion-row demo fade-up">
+        <div class="time">22–32 min</div>
+        <div class="body"><strong>Demo plataforma</strong><span>Pantalla en vivo. Flujo de compra Index Token + selección de oportunidad Directa paso a paso.</span></div>
+        <div class="trigger"><span class="label">Trigger asociado</span>Slide con QR/URL aparece en pantalla → trackeo de clics via UTM.</div>
+        <div class="meta"><span class="pill warning">★ Peak</span></div>
+      </div>
+      <div class="guion-row fade-up">
+        <div class="time">32–40 min</div>
+        <div class="body"><strong>Casos + Objeciones</strong><span>Caso conservador + caso activo. 3 objeciones: impago / liquidez urgente / ticket mínimo.</span></div>
+        <div class="trigger"><span class="label">Trigger asociado</span>Chat abre: "¿cuál era TU objeción?" — capturada para email D+3 personalizado.</div>
+        <div class="meta"><span class="pill warning">~65%</span></div>
+      </div>
+      <div class="guion-row cta fade-up">
+        <div class="time">40–60 min</div>
+        <div class="body"><strong>CTA + Q&A 15 min</strong><span>"En 48h se difumina el 80%". CTA: primera operación desde $100.000 esta semana. QR + URL persistente.</span></div>
+        <div class="trigger"><span class="label">Trigger asociado</span>Lista "asistentes_engaged" se cierra al min 45 → activa secuencia email D+1 / D+3 / D+7.</div>
+        <div class="meta"><span class="pill danger">~53%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: ROADMAP 44 DÍAS -->
+  <section class="slide slide-difusion" data-slide="8">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">ROADMAP · <span class="num">08/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 50px;">44 días end-to-end · 4 fases</div>
+    <h2 class="fade-up" style="margin-top: 10px; font-size: 2.2em;">Plan de difusión y operación</h2>
+
+    <div class="roadmap-container fade-up">
+      <div class="roadmap-phases">
+        <div class="phase-label prep">PREPARACIÓN<small>D-30 → D-15 (15 días)</small></div>
+        <div class="phase-label pre">DIFUSIÓN PRE-WEBINAR<small>D-14 → D-1 (14 días)</small></div>
+        <div class="phase-label event">EVENTO<small>D-0</small></div>
+        <div class="phase-label post">ACTIVACIÓN POST<small>D+1 → D+14 (14 días)</small></div>
+      </div>
+
+      <div class="roadmap-timeline">
+        <!-- COL 1: PREPARACIÓN -->
+        <div class="roadmap-col">
+          <div class="roadmap-event">
+            <div class="day">D-30</div>
+            <div class="action">Kickoff equipo</div>
+            <div class="audience">Brief + roles + presupuesto</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-28</div>
+            <div class="action">Lead magnet PDF + landing</div>
+            <div class="audience">Diseño + maquetación</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-25</div>
+            <div class="action">Guion webinar + slides</div>
+            <div class="audience">Andrea + Felipe ensayan</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-22</div>
+            <div class="action">HubSpot workflows</div>
+            <div class="audience">9 emails + segmentación</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-18</div>
+            <div class="action">Creatives Meta Ads</div>
+            <div class="audience">5 ad copies + variantes</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-15</div>
+            <div class="action">Setup Zoom + YouTube Live</div>
+            <div class="audience">Test técnico end-to-end</div>
+          </div>
+        </div>
+
+        <!-- COL 2: PRE-WEBINAR -->
+        <div class="roadmap-col">
+          <div class="roadmap-event">
+            <div class="day">D-14</div>
+            <div class="action">Meta Ads + Email blast</div>
+            <div class="audience">Lookalike Camila/Matías + 412 base Campaña 1</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-10</div>
+            <div class="action">LinkedIn orgánico + IG Stories</div>
+            <div class="audience">Top funnel profesional + retargeting</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-7</div>
+            <div class="action">Email recordatorio</div>
+            <div class="audience">Inscritos confirmados</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-5</div>
+            <div class="action">WhatsApp ManyChat blast</div>
+            <div class="audience">697 leads Campaña 1 conversacionales</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D-2</div>
+            <div class="action">Email "temario detallado"</div>
+            <div class="audience">Refuerzo inscritos</div>
+          </div>
+          <div class="roadmap-event peak">
+            <div class="day">D-0 · 1h</div>
+            <div class="action">★ Email + WhatsApp "empezamos"</div>
+            <div class="audience">Detonante asist · OR 71% · CTR 41%</div>
+          </div>
+        </div>
+
+        <!-- COL 3: EVENTO -->
+        <div class="roadmap-col event-col">
+          <div class="big-event">
+            <div class="icon">📡</div>
+            <strong>WEBINAR<br>EN VIVO</strong>
+            <span>Miércoles 18:30 hrs</span>
+            <span>Zoom + YouTube + LinkedIn</span>
+            <span style="margin-top: 12px; color: var(--cumplo-green-deep); font-weight: 700;">60 min · Q&A abierto</span>
+          </div>
+        </div>
+
+        <!-- COL 4: POST-WEBINAR -->
+        <div class="roadmap-col">
+          <div class="roadmap-event">
+            <div class="day">D+1 (A)</div>
+            <div class="action">Email replay a asistentes</div>
+            <div class="audience">632 personas · OR 58%</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D+1 (B)</div>
+            <div class="action">Email replay a no-asistentes</div>
+            <div class="audience">948 personas · OR 39%</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D+3</div>
+            <div class="action">Email "5 takeaways + PDF resumen"</div>
+            <div class="audience">Audiencia engaged 1.043</div>
+          </div>
+          <div class="roadmap-event kpi">
+            <div class="day">D+7 ⭐</div>
+            <div class="action">Email CTA "¿listo para invertir?"</div>
+            <div class="audience">KPI: activación primera inv. (47)</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D+10</div>
+            <div class="action">Meta retargeting asist. sin conv.</div>
+            <div class="audience">Recuperación premium</div>
+          </div>
+          <div class="roadmap-event">
+            <div class="day">D+14</div>
+            <div class="action">Email "última invitación"</div>
+            <div class="audience">Cierre cohort + handoff a CRM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-legend">
+        <span><span class="swatch" style="background: var(--cumplo-green);"></span> Evento estándar</span>
+        <span><span class="swatch" style="background: var(--cumplo-yellow);"></span> Peak touchpoint</span>
+        <span><span class="swatch" style="background: var(--cumplo-coral);"></span> KPI estrella · activación</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: ATRIBUCIÓN FUNNEL VERTICAL -->
+  <section class="slide slide-attr" data-slide="9">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">ATRIBUCIÓN · <span class="num">09/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 50px;">Modelo W-shaped</div>
+    <h2 class="fade-up" style="margin-top: 14px;">30 · 30 · 30 · 10</h2>
+
+    <div class="attr-layout">
+      <div class="attr-explainer slide-in-l">
+        <p style="font-size: 14px; margin-bottom: 12px;">Reconoce <strong>3 hitos críticos</strong> del journey:</p>
+        <div class="credit-list">
+          <div class="item"><span class="pct">30%</span><span class="label">Primer contacto (anuncio captador)</span></div>
+          <div class="item"><span class="pct">30%</span><span class="label">Creación de lead (inscripción al webinar)</span></div>
+          <div class="item"><span class="pct">30%</span><span class="label">Creación de oportunidad (asistencia)</span></div>
+          <div class="item minor"><span class="pct">10%</span><span class="label">Touches de nutrición restantes</span></div>
+        </div>
+        <div class="attr-citation">
+          <strong>Caso Heeet 2026:</strong> bajo W-shaped, los webinars obtienen 34% del crédito del pipeline. Bajo last-click, menos del 5%. Implementado nativo en HubSpot Marketing Hub.
+        </div>
+      </div>
+
+      <div class="attr-funnel-wrap slide-in-r">
+        <h3>Distribución del crédito por touchpoint del journey</h3>
+        <div class="attr-funnel">
+          <div class="attr-funnel-step major" data-w="100" style="background: linear-gradient(90deg, var(--cumplo-green-dark), var(--cumplo-green-deep)); width: 100%;">
+            <span class="name">① Meta Ad — Awareness</span>
+            <span class="credit">30%</span>
+          </div>
+          <div class="attr-funnel-arrow">▼</div>
+          <div class="attr-funnel-step" data-w="78" style="background: linear-gradient(90deg, var(--cumplo-ink), var(--cumplo-graphite));">
+            <span class="name">Lead Magnet PDF (descarga)</span>
+            <span class="credit">3%</span>
+          </div>
+          <div class="attr-funnel-arrow">▼</div>
+          <div class="attr-funnel-step major" data-w="84" style="background: linear-gradient(90deg, var(--cumplo-green-deep), var(--cumplo-green));">
+            <span class="name">② Inscripción al Webinar</span>
+            <span class="credit">30%</span>
+          </div>
+          <div class="attr-funnel-arrow">▼</div>
+          <div class="attr-funnel-step" data-w="62" style="background: linear-gradient(90deg, var(--cumplo-ink), #4A4D55);">
+            <span class="name">Recordatorios D-7 / D-2 / D-0</span>
+            <span class="credit">4%</span>
+          </div>
+          <div class="attr-funnel-arrow">▼</div>
+          <div class="attr-funnel-step major" data-w="70" style="background: linear-gradient(90deg, var(--cumplo-green), var(--cumplo-yellow-deep));">
+            <span class="name">③ Asistencia al Webinar</span>
+            <span class="credit">30%</span>
+          </div>
+          <div class="attr-funnel-arrow">▼</div>
+          <div class="attr-funnel-step" data-w="48" style="background: linear-gradient(90deg, var(--cumplo-coral), #FF5530);">
+            <span class="name">Email D+7 cierre</span>
+            <span class="credit">3%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: KPIs -->
+  <section class="slide slide-kpis" data-slide="10">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">DASHBOARD · <span class="num">10/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 56px;">30 días de medición</div>
+    <h2 class="fade-up" style="margin-top: 14px;">Resultados simulados</h2>
+
+    <div class="kpi-grid">
+      <div class="kpi-card fade-up"><div class="label">Inscritos webinar</div><div class="value" data-counter="1580">0</div><div class="delta">↑ vs meta 1.200</div></div>
+      <div class="kpi-card fade-up"><div class="label">Asistentes vivo</div><div class="value" data-counter="632">0</div><div class="delta">40,0% asistencia</div></div>
+      <div class="kpi-card fade-up"><div class="label">Replay D+1 a D+7</div><div class="value" data-counter="411">0</div><div class="delta">+26% audiencia</div></div>
+      <div class="kpi-card fade-up"><div class="label">Engaged ≥30 min</div><div class="value" data-counter="331">0</div><div class="delta">52,4% retención</div></div>
+      <div class="kpi-card star fade-up"><div class="label">Primeras inversiones</div><div class="value" data-counter="236">0</div><div class="delta">+237% vs Campaña 1 (70)</div></div>
+      <div class="kpi-card star fade-up"><div class="label">Capital movilizado</div><div class="value">$67M</div><div class="delta">CLP atribuido</div></div>
+      <div class="kpi-card star fade-up"><div class="label">ROAS capital</div><div class="value">17,7x</div><div class="delta">vs Campaña 1: 7,7x</div></div>
+      <div class="kpi-card warn fade-up"><div class="label">Recup. latentes Campaña 1</div><div class="value">10,5%</div><div class="delta">No cumple meta 25%</div></div>
+    </div>
+
+    <div class="footnote">Datos simulados con fines académicos. Coherentes con benchmarks Goldcast 2025 (asistencia 33-46%), ON24 2025 (servicios financieros) y baseline Campaña 1.</div>
+  </section>
+
+  <!-- SLIDE 11: COHORTES (sin embudo repetido) -->
+  <section class="slide slide-cohortes" data-slide="11">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">COHORTES · <span class="num">11/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 50px;">Análisis causal</div>
+    <h2 class="fade-up" style="margin-top: 12px;">El webinar es el evento bisagra</h2>
+
+    <div class="cohortes-layout">
+      <div class="cohort-rows">
+        <div class="cohort-row top slide-in-l">
+          <div class="name">Latentes Campaña 1 recuperados <small>asistieron al webinar tras email re-engagement</small></div>
+          <div class="conv">38,0%</div>
+          <div class="lift-pill">9,5x lift</div>
+        </div>
+        <div class="cohort-row top slide-in-l">
+          <div class="name">Asistentes engaged ≥30 min <small>cohort estrella del análisis</small></div>
+          <div class="conv">32,0%</div>
+          <div class="lift-pill">8,0x lift</div>
+        </div>
+        <div class="cohort-row high slide-in-l">
+          <div class="name">Asistentes a replay D+1 a D+7 <small>vieron grabación post-webinar</small></div>
+          <div class="conv">14,0%</div>
+          <div class="lift-pill">3,5x lift</div>
+        </div>
+        <div class="cohort-row slide-in-l">
+          <div class="name">Asistentes vivo &lt;30 min <small>abandonaron antes del CTA</small></div>
+          <div class="conv">11,0%</div>
+          <div class="lift-pill">2,8x lift</div>
+        </div>
+        <div class="cohort-row slide-in-l">
+          <div class="name">Inscritos no asistieron <small>se anotaron pero no entraron al evento</small></div>
+          <div class="conv">3,9%</div>
+          <div class="lift-pill">baseline</div>
+        </div>
+        <div class="cohort-row low slide-in-l">
+          <div class="name">Descargaron PDF pero no inscribieron <small>tocaron lead magnet sin commit</small></div>
+          <div class="conv">1,2%</div>
+          <div class="lift-pill">0,3x</div>
+        </div>
+      </div>
+
+      <div class="cohort-insight slide-in-r">
+        <h3>▲ Conclusión causal</h3>
+        <div class="big-stat">26x</div>
+        <div class="big-stat-label">Lift máximo entre cohort engaged ≥30 min y baseline (descargas PDF sin inscripción).</div>
+        <p>La magnitud del lift confirma <strong>causalidad y no solo correlación</strong>. Si fuera solo correlación (leads ya calificados), el lift sería menor a 3x. Que sea 26x indica que el webinar <strong>añade valor causal</strong> al journey de conversión.</p>
+        <div class="divider"></div>
+        <div class="small-stats">
+          <div class="small-stat">
+            <div class="v">236</div>
+            <div class="l">Inversores atribuidos</div>
+          </div>
+          <div class="small-stat">
+            <div class="v">$67M</div>
+            <div class="l">Capital CLP movilizado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: EMAIL SEQUENCE (cards visuales clickeables) -->
+  <section class="slide slide-email" data-slide="12">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">EMAIL SEQUENCE · <span class="num">12/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 40px;">9 emails · 21 días</div>
+    <h2 class="fade-up" style="margin-top: 10px; font-size: 2.2em;">Secuencia completa</h2>
+    <p class="email-help fade-up"><strong>Haz clic en cualquier email</strong> para ver el copy completo, asunto y CTA.</p>
+
+    <div class="email-cards">
+      <div class="email-card fade-up" onclick="openEmail(1)">
+        <div class="email-card-head"><div class="num">1</div><span class="day-tag">D-7</span></div>
+        <div class="email-subject">"Te invito al webinar" (base Campaña 1)</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">412</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">51%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">28%</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result"><strong>65 inscritos</strong> al webinar</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+
+      <div class="email-card fade-up" onclick="openEmail(2)">
+        <div class="email-card-head"><div class="num">2</div><span class="day-tag">D-7</span></div>
+        <div class="email-subject">Welcome a quienes se inscriben</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">1.580</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">64%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">—</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result">Refuerzo de memoria + temario</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+
+      <div class="email-card fade-up" onclick="openEmail(3)">
+        <div class="email-card-head"><div class="num">3</div><span class="day-tag">D-2</span></div>
+        <div class="email-subject">"Temario detallado del webinar"</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">1.580</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">48%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">12%</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result">Refuerzo + bloque por bloque</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+
+      <div class="email-card peak fade-up" onclick="openEmail(4)">
+        <div class="email-card-head"><div class="num">4</div><span class="day-tag">D-0</span></div>
+        <div class="email-subject">★ "Empieza en 1 hora — tu link"</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">1.580</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">71%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">41%</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result"><strong>632 asistencias</strong> · email más potente</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+
+      <div class="email-card fade-up" onclick="openEmail(5)">
+        <div class="email-card-head"><div class="num">5</div><span class="day-tag">D+1</span></div>
+        <div class="email-subject">Grabación a asistentes</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">632</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">58%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">22%</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result"><strong>81 re-visitas</strong> al replay</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+
+      <div class="email-card fade-up" onclick="openEmail(6)">
+        <div class="email-card-head"><div class="num">6</div><span class="day-tag">D+1</span></div>
+        <div class="email-subject">Grabación a no-asistentes</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">948</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">39%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">18%</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result"><strong>330 personas</strong> vieron el replay</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+
+      <div class="email-card fade-up" onclick="openEmail(7)">
+        <div class="email-card-head"><div class="num">7</div><span class="day-tag">D+3</span></div>
+        <div class="email-subject">"5 takeaways + PDF resumen"</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">1.043</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">44%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">19%</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result"><strong>87 clics</strong> al CTA inversión</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+
+      <div class="email-card kpi fade-up" onclick="openEmail(8)">
+        <div class="email-card-head"><div class="num">8</div><span class="day-tag">D+7</span></div>
+        <div class="email-subject">★ "¿Listo para invertir?"</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">1.043</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">32%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">14%</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result"><strong>47 primeras inversiones</strong> efectivas</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+
+      <div class="email-card fade-up" onclick="openEmail(9)">
+        <div class="email-card-head"><div class="num">9</div><span class="day-tag">D+14</span></div>
+        <div class="email-subject">"Última invitación a primera operación"</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="v">807</div><div class="l">Audien.</div></div>
+          <div class="metric"><div class="v">26%</div><div class="l">Open</div></div>
+          <div class="metric"><div class="v">9%</div><div class="l">CTR</div></div>
+        </div>
+        <div class="result"><strong>22 inversiones</strong> de recuperación</div>
+        <div class="click-hint">→ Ver email completo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: HALLAZGOS + PROPUESTAS (más contraste + Camila técnico) -->
+  <section class="slide slide-hallazgos" data-slide="13">
+    <div class="brand-mark"><div class="dot"></div><span>cumplo</span><span class="empresa-b">B</span></div>
+    <div class="slide-tag">HALLAZGOS · <span class="num">13/14</span></div>
+
+    <div class="label-tag fade-up" style="margin-top: 50px;">Data-driven</div>
+    <h2 class="fade-up" style="margin-top: 12px;">4 hallazgos · 5 propuestas</h2>
+
+    <div class="hallazgos-layout">
+      <div>
+        <div class="hallazgo-card slide-in-l">
+          <div class="num">HALLAZGO 01 · CAUSALIDAD</div>
+          <strong>El webinar es el evento bisagra</strong>
+          <p>Asistentes engaged ≥30 min convierten al 32% vs 1,2% de la baseline (descargas PDF sin inscripción).</p>
+          <div class="data-line">Lift 26x · efecto causal demostrado</div>
+        </div>
+        <div class="hallazgo-card slide-in-l">
+          <div class="num">HALLAZGO 02 · ATRACCIÓN</div>
+          <strong>Persona Camila es la más rentable</strong>
+          <p>Camila tiene el mejor ratio costo-beneficio del top funnel. Convierte 2,3x más que Roberto al mismo costo, lo que justifica reasignar presupuesto hacia su lookalike.</p>
+          <div class="data-line">CTR 2,20% · CPL $926 · vs Roberto $2.500</div>
+        </div>
+        <div class="hallazgo-card slide-in-l">
+          <div class="num">HALLAZGO 03 · TIMING</div>
+          <strong>El recordatorio D-0 es el touchpoint más potente</strong>
+          <p>Cuando el problema no es interés (ya se inscribieron) sino recordatorio activo en el momento correcto, un email simple bate a todos los demás.</p>
+          <div class="data-line">Email D-0 · Open Rate 71% · CTR 41%</div>
+        </div>
+        <div class="hallazgo-card warn slide-in-l">
+          <div class="num">HALLAZGO 04 · ⚠ FALLA</div>
+          <strong>Latentes Campaña 1 bajo expectativa</strong>
+          <p>Solo el 10,5% de los 171 latentes Campaña 1 se activaron, vs meta de 25%. Hipótesis: el ángulo "primera inversión" no calza con quienes ya superaron esa duda.</p>
+          <div class="data-line">18 de 171 latentes · meta era 43+</div>
+        </div>
+      </div>
+
+      <div class="propuestas-table slide-in-r">
+        <h4>Propuestas de mejora · próxima edición</h4>
+        <div class="propuestas-row"><div class="n">01</div><div class="desc">2da edición webinar para latentes Campaña 1 con ángulo "operaciones premium" (no "primera inversión")</div><div><span class="pill success">+15pts</span></div></div>
+        <div class="propuestas-row"><div class="n">02</div><div class="desc">Optimizar bloque "riesgo y default" (min 40-44) con visualización interactiva en pantalla</div><div><span class="pill success">-5pts drop</span></div></div>
+        <div class="propuestas-row"><div class="n">03</div><div class="desc">Reasignar 60% del presupuesto LinkedIn a Meta lookalikes de Camila</div><div><span class="pill success">CPL -18%</span></div></div>
+        <div class="propuestas-row"><div class="n">04</div><div class="desc">Email D+5 adicional con caso real Felipe Lagos (story-driven)</div><div><span class="pill success">+8 inv.</span></div></div>
+        <div class="propuestas-row"><div class="n">05</div><div class="desc">SMS recordatorio 15 min antes del webinar (complementa email D-0)</div><div><span class="pill success">+6pts asist.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: CIERRE -->
+  <section class="slide slide-cierre" data-slide="14">
+    <div class="brand-mark cover-brand-mark">
+      <div class="dot" style="background: white;"></div>
+      <span>cumplo</span>
+      <span class="empresa-b">B</span>
+    </div>
+    <div class="slide-tag" style="color: rgba(255,255,255,0.4);">CIERRE · <span class="num" style="color: var(--cumplo-yellow);">14/14</span></div>
+
+    <div class="overline fade-up">Conclusión</div>
+    <h1 class="fade-up">
+      El webinar es la herramienta mid-funnel<br>
+      <span class="glow">más eficiente</span> del journey Cumplo
+    </h1>
+
+    <div class="cierre-stats">
+      <div class="stat fade-up"><div class="v">3,4<span style="font-size: 0.55em;">x</span></div><div class="l">Primeras inversiones</div></div>
+      <div class="stat fade-up"><div class="v">17,7<span style="font-size: 0.55em;">x</span></div><div class="l">ROAS capital movilizado</div></div>
+      <div class="stat fade-up"><div class="v">26<span style="font-size: 0.55em;">x</span></div><div class="l">Lift vs baseline</div></div>
+    </div>
+
+    <div class="cierre-tagline fade-up">Defendible con datos · replicable trimestralmente · optimizable iteración a iteración.</div>
+    <div class="cierre-q fade-up">¿Preguntas?</div>
+  </section>
+
+</div>
+
+<div class="nav-controls">
+  <button class="nav-btn" id="prevBtn" aria-label="Anterior">←</button>
+  <span class="nav-indicator"><span class="current" id="currentSlide">1</span> / <span id="totalSlides">14</span></span>
+  <button class="nav-btn" id="nextBtn" aria-label="Siguiente">→</button>
+</div>
+
+<!-- === MODAL: EMAIL === -->
+<div class="modal-overlay" id="emailModal" onclick="if(event.target===this)closeModal('emailModal')">
+  <div class="modal">
+    <div class="modal-header" id="emailHeader">
+      <div>
+        <h3 id="emailTitle">Email</h3>
+        <div class="meta" id="emailMeta">D-? · Audiencia ?</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('emailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="emailBody"></div>
+  </div>
+</div>
+
+<!-- === MODAL: LEAD MAGNET === -->
+<div class="modal-overlay" id="leadmagnetModal" onclick="if(event.target===this)closeModal('leadmagnetModal')">
+  <div class="modal modal-lg">
+    <div class="modal-header yellow">
+      <div>
+        <h3>Guía 2026 · Cumplo Inversionistas</h3>
+        <div class="meta">Lead Magnet · PDF · 10 páginas · pre-webinar</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('leadmagnetModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="leadmagnet-doc">
+
+        <div class="lm-cover">
+          <div class="lm-brand">CUMPLO · EMPRESA B</div>
+          <div class="lm-tag">GUÍA 2026</div>
+          <h2>Cómo empezar a invertir desde $100.000 en Chile</h2>
+          <div class="lm-sub">Tokens vs Inversión Directa explicado simple — para inversores que parten desde cero</div>
+        </div>
+
+        <h3>1 · Por qué tu plata pierde valor en el banco</h3>
+        <p>La cuenta de ahorro típica en Chile paga entre 0,2% y 0,5% anual. La inflación promedió cerca del 4,5% en los últimos 12 meses. Si tienes $1.000.000 parado al 0,3%, al año vale ~$955.000 en términos reales. <strong>No pierdes plata visible — la inflación se la come en silencio.</strong></p>
+        <div class="lm-callout warn">
+          <strong>El costo invisible.</strong> El inversor promedio que se registra en Cumplo tarda 4,2 meses entre el registro y su primera operación. Esos 4 meses son meses de inflación trabajando en contra.
+        </div>
+
+        <h3>2 · Qué es el crowdlending</h3>
+        <p>Un grupo de personas presta dinero a empresas que necesitan financiamiento. A diferencia del banco, donde una sola institución concentra el préstamo, en crowdlending el riesgo y la ganancia se distribuyen entre muchos inversores.</p>
+        <p><strong>Cumplo</strong> es la plataforma de crowdlending con mayor trayectoria en Chile. Desde 2012: USD 3.300M financiados, +7.200 pymes, tasa histórica de default <strong>0,45%</strong>.</p>
+
+        <h3>3 · Tokens explicados simple</h3>
+        <p>Compras tokens y la plataforma distribuye tu dinero automáticamente en múltiples financiamientos. Vos no eliges a quién le prestás — el sistema lo hace.</p>
+
+        <div class="lm-product">
+          <h4>Index Token</h4>
+          <ul>
+            <li><strong>Rentabilidad acumulada referencia:</strong> 7,38% histórica</li>
+            <li><strong>Liquidez:</strong> diaria después del primer mes</li>
+            <li><strong>Diversificación:</strong> automática en múltiples pymes</li>
+            <li><strong>Ideal para:</strong> quien valora flexibilidad sobre rentabilidad</li>
+            <li><strong>Ticket:</strong> desde ~$100.000 CLP</li>
+          </ul>
+        </div>
+        <div class="lm-product amber">
+          <h4>Puma Token</h4>
+          <ul>
+            <li><strong>Rentabilidad acumulada referencia:</strong> 8,41% histórica</li>
+            <li><strong>Liquidez:</strong> trimestral</li>
+            <li><strong>Diversificación:</strong> automática, énfasis en rentabilidad</li>
+            <li><strong>Ideal para:</strong> quien puede planificar liquidez con anticipación</li>
+            <li><strong>Ticket:</strong> desde ~$100.000 CLP</li>
+          </ul>
+        </div>
+
+        <h3>4 · Inversión Directa (Cumplo One)</h3>
+        <p>Vos eliges en qué empresa específica invertir, por cuánto tiempo y cuánto dinero. Es como pasar del menú ejecutivo a la carta completa.</p>
+        <div class="lm-product dark">
+          <h4>Cumplo One — Inversión Directa</h4>
+          <ul>
+            <li><strong>Tasas brutas anuales históricas:</strong> entre 12,5% y 21%</li>
+            <li><strong>Plazos:</strong> de 15 a 186 días</li>
+            <li><strong>Liquidez:</strong> al vencimiento de la operación elegida</li>
+            <li><strong>Control:</strong> tú eliges qué empresas, qué plazos, qué monto</li>
+            <li><strong>Tiempo recomendado:</strong> 10-15 min semanales para revisar oportunidades</li>
+          </ul>
+        </div>
+
+        <h3>5 · Riesgo: lo que nadie te cuenta</h3>
+        <p>Toda inversión tiene riesgo. Una guía honesta no te lo va a esconder.</p>
+        <div class="lm-callout risk">
+          <strong>1. Riesgo de impago (default).</strong> Tasa histórica Cumplo 0,45%. Equipo de cobranza con recuperación histórica 99,55%. Mitigación: diversificar.
+        </div>
+        <div class="lm-callout warn">
+          <strong>2. Riesgo de liquidez.</strong> Index Token: diaria post-mes 1. Puma Token: trimestral. Directa: al vencimiento. Regla de oro: invertir solo plata que no necesites en el plazo.
+        </div>
+        <div class="lm-callout">
+          <strong>3. Riesgo de plataforma.</strong> Cumplo es Empresa B, regulada bajo Ley Fintec en Chile, operando desde 2012 con USD 3.300M financiados. Trayectoria + regulación acotan el riesgo.
+        </div>
+
+        <h3>6 · Cómo se ve un inversor real</h3>
+        <h4>Caso 1 · Camila, 32, Santiago (conservador)</h4>
+        <p>Llegó con $500.000 ahorrados 2 años. Eligió Index Token por liquidez diaria post-mes 1 y diversificación automática. En 12 meses acumuló rentabilidades consistentes. No tuvo que hacer nada después de la primera compra.</p>
+        <h4>Caso 2 · Matías, 38, Concepción (activo)</h4>
+        <p>Quería más control. Eligió Inversión Directa y dedicó ~10 min semanales a revisar oportunidades. Plazos 30-90 días, portafolio diversificado en distintas empresas y rubros. La clave fue no concentrar.</p>
+
+        <h3>7 · Tu próximo paso</h3>
+        <p>Si llegaste hasta acá, ya sabes lo esencial. Tres pasos concretos esta semana:</p>
+        <ul class="lm-list">
+          <li><strong>1. Definí tu perfil.</strong> ¿Token o Inversión Directa? Si dudás, empezá por Token.</li>
+          <li><strong>2. Definí tu monto inicial.</strong> $100.000 es suficiente. La primera inversión es para conocer el proceso, no para maximizar retorno.</li>
+          <li><strong>3. Ejecutá.</strong> Entrá a invierte.cumplo.com, completá el registro y hacé tu primera operación. Toma menos de 15 min.</li>
+        </ul>
+
+        <div class="lm-cta">
+          <h4>¿Quieres ver esto en vivo y preguntar tus dudas?</h4>
+          <div class="yellow">Webinar gratuito · 45 min + Q&amp;A</div>
+          <p style="color: rgba(255,255,255,0.8); margin: 10px 0 14px;"><em>"Tu primera inversión en Cumplo: cómo elegir entre Tokens e Inversión Directa sin perderte"</em></p>
+          <div style="color: var(--cumplo-yellow); font-weight: 700; font-size: 14px;">Reserva tu lugar → invierte.cumplo.com/webinar</div>
+        </div>
+
+        <h3>8 · Preguntas frecuentes</h3>
+        <h4>¿Cumplo es seguro?</h4>
+        <p>Opera bajo Ley Fintec en Chile, Empresa B con +12 años de trayectoria. Toda inversión tiene riesgo, pero el de plataforma está acotado por trayectoria, regulación y transparencia.</p>
+        <h4>¿Cuánto necesito para empezar?</h4>
+        <p>Desde poco más de $100.000 CLP. Recomendamos empezar con un monto cómodo, no con todo lo ahorrado. La primera es para conocer la plataforma.</p>
+        <h4>¿Y si necesito la plata urgente?</h4>
+        <p>Depende del producto: Index Token (diaria post-mes 1), Puma Token (trimestral), Inversión Directa (al vencimiento, plazos desde 15 días). Invierte solo plata que no necesites en el plazo elegido.</p>
+        <h4>¿Las rentabilidades están garantizadas?</h4>
+        <p>No. Las rentabilidades históricas son referencias del desempeño pasado, no promesas a futuro. Toda comunicación de Cumplo respeta este principio y la regulación vigente.</p>
+
+        <h3>9 · Glosario rápido</h3>
+        <ul class="lm-list">
+          <li><strong>Crowdlending:</strong> préstamo colectivo. Un grupo financia operaciones de empresas.</li>
+          <li><strong>Default:</strong> incumplimiento de pago. Tasa histórica Cumplo: 0,45%.</li>
+          <li><strong>Liquidez:</strong> velocidad para recuperar la inversión.</li>
+          <li><strong>Token:</strong> unidad de inversión que representa una porción del portafolio.</li>
+          <li><strong>Diversificación:</strong> repartir el dinero entre múltiples operaciones para reducir riesgo concentrado.</li>
+          <li><strong>Tasa bruta anual:</strong> rentabilidad antes de impuestos/comisiones, en términos anuales.</li>
+        </ul>
+
+        <h3>10 · Sobre Cumplo</h3>
+        <p>Plataforma de financiamiento colaborativo con mayor trayectoria de América Latina. Opera en Chile, Perú, México y EE.UU. Empresa B, regulada bajo Ley Fintec en Chile, USD 3.300M+ financiados desde 2012.</p>
+
+        <div class="lm-final">
+          Las rentabilidades históricas mencionadas son referencias. Invertir tiene riesgos. La presente guía es material educativo y no constituye recomendación financiera personalizada.
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // === EMAIL DATA ===
+  const EMAILS = {
+    1: {
+      title: '"Te invito al webinar" (base Campaña 1)',
+      meta: 'D-7 · audiencia 412 base Campaña 1 · 51% OR · 28% CTR',
+      headerColor: 'green',
+      subject: 'Tu guía llegó — y hay algo más que quiero contarte',
+      preview: 'El miércoles próximo hay un webinar diseñado exactamente para donde estás tú ahora.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>Tu guía <em>"Cómo empezar a invertir desde $100.000 en Chile"</em> ya está en camino a tu bandeja. La vas a encontrar en el email anterior de Cumplo.</p>
+<p>Mientras la revisas, quiero invitarte a algo que va un paso más allá.</p>
+<p>El <strong>[DÍA, FECHA] a las [HORA]</strong> hacemos un webinar en vivo donde vamos a responder exactamente las preguntas que tienen la mayoría antes de su primera inversión:</p>
+<p>· ¿Cuál es la diferencia real entre Tokens e Inversión Directa?<br>
+· ¿Cómo funciona la plataforma paso a paso?<br>
+· ¿Qué pasa si necesito la plata de vuelta?</p>
+<p>45 minutos. Sin tecnicismos. Sin presión.</p>
+<p><a class="btn">Reservar mi lugar gratis</a></p>
+<p>Son cupos limitados para que el Q&A sea útil, no un show de manos.</p>
+<p>Nos vemos ahí.<br>Equipo Cumplo</p>`,
+      cta: 'CTA: "Reservar mi lugar gratis" → landing de inscripción. Resultado: 65 inscritos.'
+    },
+    2: {
+      title: 'Welcome a quienes se inscriben',
+      meta: 'D-7 · audiencia 1.580 inscritos · 64% OR',
+      headerColor: 'green',
+      subject: '✓ Confirmado: tu lugar en el webinar está reservado',
+      preview: 'Acá está todo lo que necesitas para llegar preparado.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>Tu inscripción al webinar <strong>"Tu primera inversión en Cumplo"</strong> está confirmada.</p>
+<p><strong>Fecha:</strong> [DÍA, FECHA] · 18:30 hrs Chile<br>
+<strong>Duración:</strong> 45 min + 15 min de Q&A<br>
+<strong>Plataforma:</strong> Zoom Webinar (el link llega el mismo día)</p>
+<p>Mientras tanto, te dejamos la <em>Guía 2026</em> en PDF para que llegues con contexto.</p>
+<p><a class="btn">Agregar a mi calendario</a></p>
+<p>Si por algún motivo no puedes llegar, no te preocupes — vamos a grabar todo y te lo enviamos.</p>
+<p>Nos vemos pronto.<br>Equipo Cumplo</p>`,
+      cta: 'Función: confirmación + agregar a calendario + reducir no-show.'
+    },
+    3: {
+      title: 'D-2 · "Temario detallado"',
+      meta: 'D-2 · audiencia 1.580 · 48% OR · 12% CTR',
+      headerColor: 'green',
+      subject: 'En dos días: lo que vamos a ver el [DÍA]',
+      preview: 'El temario completo, por si quieres llegar con preguntas listas.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>Faltan dos días para el webinar y quiero que llegues preparado.</p>
+<p>Esto es exactamente lo que vamos a cubrir:</p>
+<p><strong>0:00 – 10:00</strong> · Por qué la plata parada en el banco tiene un costo real<br>
+<strong>10:00 – 22:00</strong> · Tokens vs Inversión Directa: cuál encaja con tu perfil<br>
+<strong>22:00 – 32:00</strong> · Demo en vivo de la plataforma paso a paso<br>
+<strong>32:00 – 40:00</strong> · Dos casos reales + las 3 objeciones más frecuentes<br>
+<strong>40:00 – 45:00</strong> · Cierre + Q&A abierto</p>
+<p>Si tienes una pregunta específica que quieras que respondamos, responde este email y la agrego a la lista.</p>
+<p><a class="btn">Ya estoy registrado · ver confirmación</a></p>
+<p>[DÍA] a las [HORA]. Link de acceso te llega el mismo día.</p>
+<p>Equipo Cumplo</p>`,
+      cta: 'Función: refuerzo de memoria + invitación a interactuar con preguntas pre-evento.'
+    },
+    4: {
+      title: '★ D-0 · "1 hora antes — tu link"',
+      meta: 'D-0 · audiencia 1.580 · 71% OR · 41% CTR · EMAIL MÁS POTENTE',
+      headerColor: 'yellow',
+      subject: 'Empieza en 60 minutos — acá está tu link',
+      preview: 'Entra cinco minutos antes para que no se te escape el inicio.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>En 60 minutos arrancamos.</p>
+<p>Tu link de acceso es este:</p>
+<p><strong>[LINK DIRECTO AL WEBINAR]</strong></p>
+<p>Entra 5 minutos antes para que puedas unirte sin apuro y el sistema reconozca tu registro.</p>
+<p>Si tuviste algún problema con el link o no puedes conectarte, responde este email y te ayudamos de inmediato.</p>
+<p>Nos vemos ahí.<br>Equipo Cumplo</p>
+<p style="font-size:12px; color:#666; margin-top:18px;"><em>P.D. — Si tenías una pregunta lista para el Q&A, tenela lista. El espacio es tuyo.</em></p>`,
+      cta: 'CTA: link directo de acceso. Resultado: 632 personas asistieron en vivo. Este email convirtió el 71% de inscritos en asistentes.'
+    },
+    5: {
+      title: 'D+1 · Grabación a asistentes',
+      meta: 'D+1 · audiencia 632 asistentes · 58% OR · 22% CTR',
+      headerColor: 'green',
+      subject: 'Gracias por estar — la grabación ya está disponible',
+      preview: 'Y hay algo más que preparamos para quienes asistieron.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>Fue una sesión muy buena. Gracias por el nivel de las preguntas en el Q&A — ese es el tipo de sesión que vale la pena hacer.</p>
+<p>Como prometimos, la grabación completa ya está disponible:</p>
+<p><a class="btn">Ver grabación del webinar</a></p>
+<p>Antes de que la veas de nuevo o la compartas, una pregunta directa:</p>
+<p><strong>¿Ya sabes qué producto encaja con tu perfil?</strong></p>
+<p>Si la respuesta es sí y lo único que te falta es dar el paso, el link directo al portal está acá:</p>
+<p><a class="btn" style="background:#FFC700;color:#1A1A1A;">Ir a Cumplo y hacer mi primera inversión</a></p>
+<p>Si todavía tienes dudas, responde este email. No hay preguntas malas — hay muchas personas en la misma situación.</p>
+<p>Equipo Cumplo</p>`,
+      cta: 'Función: re-engagement post-evento + push a primera inversión. 81 personas re-visitaron el replay.'
+    },
+    6: {
+      title: 'D+1 · Grabación a no-asistentes',
+      meta: 'D+1 · audiencia 948 no-asistentes · 39% OR · 18% CTR',
+      headerColor: 'green',
+      subject: 'No pudiste llegar — acá está todo lo que perdiste',
+      preview: 'La grabación completa del webinar está disponible las próximas 48 horas.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>Entendemos — pasan cosas. El webinar del [DÍA] estuvo muy bueno y guardamos la grabación para que no te pierdas nada.</p>
+<p>Tienes 48 horas para verla antes de que la cerremos:</p>
+<p><a class="btn">Ver la grabación ahora</a></p>
+<p>En 45 minutos, cubrimos:</p>
+<p>· La diferencia real entre Tokens e Inversión Directa<br>
+· Demo paso a paso de la plataforma<br>
+· Dos casos reales y las objeciones más frecuentes respondidas</p>
+<p>Si después de verla tienes preguntas, responde este email. El equipo de Cumplo te responde personalmente.</p>
+<p>Equipo Cumplo</p>`,
+      cta: 'Función: rescate de no-asistentes con urgencia (48h). 330 personas vieron el replay tras este email.'
+    },
+    7: {
+      title: 'D+3 · "5 takeaways + PDF resumen"',
+      meta: 'D+3 · audiencia 1.043 · 44% OR · 19% CTR',
+      headerColor: 'green',
+      subject: 'Los 5 aprendizajes del webinar (para leerlos en 3 minutos)',
+      preview: 'También hay un PDF que puedes guardar y compartir.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>Tres días después del webinar, estos son los 5 aprendizajes que más se repitieron en las preguntas del Q&A:</p>
+<p><strong>1.</strong> Los Tokens no son "menos serios" que Inversión Directa. Son un producto distinto para un perfil distinto.</p>
+<p><strong>2.</strong> El default histórico de Cumplo es 0,45%. No es cero — pero con diversificación, el riesgo está acotado.</p>
+<p><strong>3.</strong> Liquidez no es lo mismo en todos los productos. Index: diaria post-mes 1. Puma: trimestral. Directa: al vencimiento.</p>
+<p><strong>4.</strong> Invertir $100.000 la primera vez no es poco. Es una decisión inteligente para conocer el proceso antes de escalar.</p>
+<p><strong>5.</strong> La plataforma tarda menos de 10 minutos en recorrer de principio a fin.</p>
+<p>El PDF con este resumen y el árbol de decisión está adjunto.</p>
+<p><a class="btn">Ver mi perfil en Cumplo</a></p>
+<p>Equipo Cumplo</p>`,
+      cta: 'Función: refuerzo + entrega de PDF resumen. 87 clics al CTA inversión.'
+    },
+    8: {
+      title: '★ D+7 · "¿Listo para invertir?" — CTA KPI',
+      meta: 'D+7 · audiencia 1.043 · 32% OR · 14% CTR · EMAIL DE ACTIVACIÓN',
+      headerColor: 'yellow',
+      subject: 'Una pregunta antes de que pase otra semana',
+      preview: 'No es presión. Es una pregunta honesta.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>Han pasado siete días desde el webinar.</p>
+<p>Una pregunta directa: <strong>¿ya hiciste tu primera inversión en Cumplo?</strong></p>
+<p>Si la respuesta es sí — excelente. Responde este email y cuéntame cómo te fue. Lo leo personalmente.</p>
+<p>Si la respuesta es no — no te pregunto por qué. Solo te pregunto qué falta.</p>
+<p>· ¿Una duda técnica? Responde este email.<br>
+· ¿Dudas sobre cuál producto elegir? El árbol de decisión que enviamos el martes lo resuelve.<br>
+· ¿Solo falta el momento? El portal está acá, tarda menos de 10 minutos:</p>
+<p><a class="btn" style="background:#FFC700;color:#1A1A1A;">Empezar mi primera inversión en Cumplo</a></p>
+<p>Invertir tiene riesgos. Lo sabemos. Pero no invertir también tiene un costo — y ese costo lo vimos juntos en el webinar.</p>
+<p>La decisión es tuya.<br>Equipo Cumplo</p>`,
+      cta: 'CTA: "Empezar mi primera inversión" → portal Cumplo. Resultado: 47 primeras inversiones efectivas atribuidas a este email.'
+    },
+    9: {
+      title: 'D+14 · "Última invitación"',
+      meta: 'D+14 · audiencia 807 · 26% OR · 9% CTR',
+      headerColor: 'green',
+      subject: 'Última invitación: tu primera operación esta semana',
+      preview: 'Si la respuesta es no a todo, te dejamos descansar de los emails.',
+      body: `<p>Hola [NOMBRE],</p>
+<p>Han pasado dos semanas desde el webinar y este es el último email que te enviamos sobre el tema. Te queremos respetar el espacio.</p>
+<p>Te dejamos tres puertas abiertas, elige la que sirva:</p>
+<p><strong>1. Sigo interesado, pero necesito otra conversación.</strong><br>
+Responde "AGENDAR" y te coordinamos una llamada de 15 min con el equipo de inversores.</p>
+<p><strong>2. Quiero hacer mi primera operación esta semana.</strong><br>
+<a class="btn">Ir al portal y hacer mi primera inversión</a></p>
+<p><strong>3. Por ahora no es para mí.</strong><br>
+No hay problema. Cuando estés listo, sabes dónde encontrarnos.</p>
+<p>Gracias por el tiempo y la atención.<br>Equipo Cumplo</p>`,
+      cta: 'Función: cierre cohort + 3 vías de respuesta. 22 inversiones de recuperación.'
+    }
+  };
+
+  function openEmail(num) {
+    const e = EMAILS[num];
+    if (!e) return;
+    document.getElementById('emailTitle').textContent = e.title;
+    document.getElementById('emailMeta').textContent = e.meta;
+    document.getElementById('emailHeader').className = 'modal-header' + (e.headerColor === 'yellow' ? ' yellow' : '');
+    document.getElementById('emailBody').innerHTML = `
+      <h4>Asunto</h4>
+      <div class="subject-line">
+        <strong>${e.subject}</strong>
+        <div class="preview">Preview: ${e.preview}</div>
+      </div>
+      <h4>Cuerpo del email</h4>
+      <div class="email-body">${e.body}</div>
+      <div class="cta-line"><strong>↪</strong> ${e.cta}</div>
+    `;
+    openModal('emailModal');
+  }
+
+  function openLeadMagnet() { openModal('leadmagnetModal'); }
+
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => closeModal(m.id));
+    }
+  });
+
+  // === NAVIGATION ===
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+  document.getElementById('totalSlides').textContent = total;
+
+  function go(idx) {
+    if (idx < 0 || idx >= total) return;
+    slides[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    document.getElementById('currentSlide').textContent = current + 1;
+    document.getElementById('progressBar').style.width = ((current + 1) / total * 100) + '%';
+    animateSlide(slides[current]);
+  }
+
+  function animateSlide(slide) {
+    slide.querySelectorAll('.fade-up, .scale-in, .slide-in-r, .slide-in-l').forEach(el => {
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      el.style.transform = el.classList.contains('scale-in') ? 'scale(0.94)' :
+                           el.classList.contains('slide-in-r') ? 'translateX(60px)' :
+                           el.classList.contains('slide-in-l') ? 'translateX(-60px)' :
+                           'translateY(40px)';
+    });
+
+    const all = slide.querySelectorAll('.fade-up, .scale-in, .slide-in-r, .slide-in-l');
+    all.forEach((el, i) => {
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      }, 80 + i * 60);
+    });
+
+    slide.querySelectorAll('[data-counter]').forEach(el => {
+      const target = parseInt(el.dataset.counter, 10);
+      let count = 0;
+      const stepTime = 24;
+      const inc = Math.max(1, Math.ceil(target / (1500 / stepTime)));
+      const formatter = new Intl.NumberFormat('es-CL');
+      const tick = () => {
+        count = Math.min(target, count + inc);
+        el.textContent = formatter.format(count);
+        if (count < target) setTimeout(tick, stepTime);
+      };
+      el.textContent = '0';
+      setTimeout(tick, 350);
+    });
+
+    slide.querySelectorAll('.attr-funnel-step').forEach((el, i) => {
+      const w = el.dataset.w;
+      if (!w) return;
+      el.style.width = '0%';
+      el.style.transition = 'width 0.9s cubic-bezier(0.16, 1, 0.3, 1)';
+      setTimeout(() => { el.style.width = w + '%'; }, 200 + i * 90);
+    });
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => go(current + 1));
+  document.getElementById('prevBtn').addEventListener('click', () => go(current - 1));
+  document.addEventListener('keydown', (e) => {
+    if (document.querySelector('.modal-overlay.active')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(total - 1);
+  });
+
+  document.getElementById('progressBar').style.width = (1 / total * 100) + '%';
+  animateSlide(slides[0]);
+</script>
+</body>
+</html>
